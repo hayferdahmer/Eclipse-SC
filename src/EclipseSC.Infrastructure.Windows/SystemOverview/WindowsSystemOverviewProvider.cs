@@ -95,7 +95,7 @@ public sealed class WindowsSystemOverviewProvider : ISystemOverviewProvider
                     drive.Name,
                     drive.DriveFormat,
                     checked((ulong)drive.TotalSize),
-                    checked((ulong)drive.AvailableFreeSpace)));
+                    checked((ulong)drive.TotalFreeSpace)));
             }
             catch (Exception exception) when (
                 exception is IOException or UnauthorizedAccessException or System.Security.SecurityException)
