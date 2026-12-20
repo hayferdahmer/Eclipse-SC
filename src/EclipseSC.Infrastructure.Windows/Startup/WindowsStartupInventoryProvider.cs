@@ -107,8 +107,9 @@ public sealed class WindowsStartupInventoryProvider : IStartupInventoryProvider
                 return;
             }
 
-            var source = $@"{hive}\{RunSubKey}";
-            var id = $"{hive}|{displayView}|{valueName}";
+            var hiveName = hive == RegistryHive.CurrentUser ? "HKEY_CURRENT_USER" : "HKEY_LOCAL_MACHINE";
+            var source = $@"{hiveName}\{RunSubKey}";
+            var id = $"{hiveName}|{displayView}|{valueName}";
 
             entries.Add(new StartupEntry(
                 id,
