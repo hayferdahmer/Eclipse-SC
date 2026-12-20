@@ -12,10 +12,10 @@ public sealed class GetStartupInventoryTests
     {
         var expected = new StartupInventorySnapshot(
             [new StartupEntry(
-                "HKCU|Registry64|Example",
+                "HKEY_CURRENT_USER|Registry64|Example",
                 "Example",
                 "\"C:\\Apps\\Example.exe\" --background",
-                "CurrentUser\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
                 StartupEntryScope.CurrentUser,
                 StartupRegistryView.Registry64,
                 StartupEntryState.Unknown)],
@@ -27,6 +27,7 @@ public sealed class GetStartupInventoryTests
         var actual = await useCase.ExecuteAsync();
 
         Assert.AreSame(expected, actual);
+        Assert.AreEqual(StartupEntryState.Unknown, actual.Entries[0].State);
         Assert.AreEqual(1, provider.CallCount);
     }
 
