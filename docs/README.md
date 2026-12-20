@@ -2,12 +2,13 @@
 
 Эта папка — нормативная документация проекта. Если код и документ расходятся, это дефект: фактическое поведение выясняется, код и документ синхронизируются в одном изменении.
 
-- product/ — назначение, сценарии, требования и границы релизов.
+- product/ — назначение, сценарии, требования и границы релизов. Каталог кандидатов очистки: [CLEANUP_CATEGORY_CATALOG.md](product/CLEANUP_CATEGORY_CATALOG.md).
 - architecture/ — архитектура, границы модулей, потоки данных и ADR.
+- security/ — модели угроз и security review. Cleaner: [CLEANER_THREAT_MODEL.md](security/CLEANER_THREAT_MODEL.md).
 - development/ — Git, стандарты кода и правила документации.
 - design/ — дизайн-система, ассеты и лицензии.
 - research/ — инженерные референсы и политика технического исследования.
-- quality/ — тестовая стратегия и verification reports.
+- quality/ — тестовая стратегия и verification reports. Cleaner harness: [CLEANER_WINDOWS_HARNESS_SPEC.md](quality/CLEANER_WINDOWS_HARNESS_SPEC.md).
 - roadmap/ — этапы и состояние работ.
 - releases/ — материалы конкретных релизов.
 
