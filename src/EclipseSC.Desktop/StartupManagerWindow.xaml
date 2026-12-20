@@ -49,8 +49,17 @@
                     Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVisibilityConverter}}">
                 <TextBlock Text="{Binding ErrorMessage}" FontSize="11" TextWrapping="Wrap"/>
             </Border>
-            <Border Background="{DynamicResource SurfaceRaised}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="8" Padding="12"
-                    Visibility="{Binding Warnings.Count, Converter={StaticResource CountToVisibilityConverter}}">
+            <Border Background="{DynamicResource SurfaceRaised}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="8" Padding="12">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Warnings.Count}" Value="0">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
                 <StackPanel>
                     <TextBlock Text="ПРЕДУПРЕЖДЕНИЯ" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextMuted}" Margin="0,0,0,6"/>
                     <ItemsControl ItemsSource="{Binding Warnings}">
