@@ -1,6 +1,6 @@
 # Eclipse SC roadmap
 
-> Status: 2026-12-20. Engineering reference library merged. Initial solution skeleton and Windows CI baseline verified. No maintenance features have been implemented. See the [1.0.0 release-readiness audit](../quality/RELEASE_READINESS_AUDIT_1.0.0.md).
+> Status: 2026-12-20. Engineering reference library merged. Initial solution skeleton and Windows CI baseline verified. No maintenance features have been implemented.
 
 ## Phase 0 — Product, architecture and research foundation
 
