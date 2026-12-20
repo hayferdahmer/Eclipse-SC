@@ -30,6 +30,8 @@ GitHub Actions выполняет restore, format verification, Release build и
 ## Документация
 - [Видение продукта](docs/product/PRODUCT_VISION.md)
 - [Объём 1.0.0](docs/product/RELEASE_1.0.0_SCOPE.md)
+- [Спецификация подписок, лицензирования и программы лояльности](docs/product/SUBSCRIPTION_AND_LICENSING_SPECIFICATION.md)
+- [Исследование рынка и цен подписок](docs/research/SUBSCRIPTION_MARKET_RESEARCH.md)
 - [Архитектура](docs/architecture/SYSTEM_OVERVIEW.md)
 - [Структура репозитория](docs/architecture/REPOSITORY_STRUCTURE.md)
 - [Модель безопасности](docs/architecture/SECURITY_MODEL.md)
