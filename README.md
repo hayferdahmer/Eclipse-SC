@@ -25,6 +25,8 @@ C# / .NET 10 LTS, WPF + MVVM, modular monolith, SQLite, Windows APIs, GitHub Act
 - [Git workflow](docs/development/WORKFLOW.md)
 - [Политика документации](docs/development/DOCUMENTATION_POLICY.md)
 - [Тестовая стратегия](docs/quality/TEST_STRATEGY.md)
+- [Инженерные референсы](docs/research/ENGINEERING_REFERENCES.md)
+- [Политика технического исследования](docs/research/RESEARCH_POLICY.md)
 - [Дизайн-система](docs/design/DESIGN_SYSTEM.md)
 - [Политика сторонних ассетов](docs/design/ASSET_POLICY.md)
 - [Реестр ассетов](docs/design/ASSET_REGISTER.md)
