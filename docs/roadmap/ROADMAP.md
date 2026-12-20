@@ -1,6 +1,6 @@
 # Eclipse SC roadmap
 
-> Status: 2026-12-20. Engineering reference library merged. Initial solution skeleton and Windows CI baseline verified. No maintenance features have been implemented. See the [1.0.0 release-readiness audit](../quality/RELEASE_READINESS_AUDIT_1.0.0.md) on the release-readiness branch.
+> Status: 2026-12-20. Engineering reference library merged. Initial solution skeleton and Windows CI baseline verified. No maintenance features have been implemented.
 
 ## Phase 0 — Product, architecture and research foundation
 
@@ -12,7 +12,7 @@ Status: In progress
 - [x] Design system and third-party asset policy.
 - [x] Engineering reference library and research policy merged in PR #1.
 - [x] Initial solution skeleton and Windows CI verified in PR #2; [verification report](../quality/verification/2026-12-20-initial-windows-ci.md).
-- [x] 1.0.0 Cleaner decision: CAND-01 Deferred; all file cleanup/deletion functionality excluded from 1.0.0.
+- [x] 1.0.0 Cleaner decision: CAND-01 Deferred; all file-cleanup/deletion functionality excluded from 1.0.0.
 - [ ] Cleaner catalog/threat-model/harness review for any post-1.0.0 proposal (PR #3 remains Draft).
 - [ ] CI required checks and main branch protection.
 - [ ] Dependency baseline and code analyzers review.
