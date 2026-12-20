@@ -16,7 +16,7 @@
             <StackPanel>
                 <TextBlock Text="УПРАВЛЕНИЕ СИСТЕМОЙ" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
                 <TextBlock Text="Автозагрузка" FontSize="28" FontWeight="SemiBold" Margin="0,5,0,0"/>
-                <TextBlock Text="Только просмотр поддерживаемых записей реестра. Изменение настроек Windows пока недоступно." FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                <TextBlock Text="Только просмотр постоянных записей Run в реестре. Состояние включения пока не определяется; изменение настроек Windows недоступно." FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0" TextWrapping="Wrap"/>
             </StackPanel>
             <Button HorizontalAlignment="Right" VerticalAlignment="Center" Command="{Binding RefreshCommand}" Content="↻  Обновить" Padding="18,10" Background="{DynamicResource AccentBrush}" Foreground="#10151B" BorderThickness="0" FontWeight="SemiBold" Cursor="Hand"/>
         </Grid>
@@ -40,6 +40,7 @@
                 <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="170"/>
                 <DataGridTextColumn Header="Команда запуска" Binding="{Binding Command}" Width="2*"/>
                 <DataGridTextColumn Header="Область" Binding="{Binding Scope}" Width="145"/>
+                <DataGridTextColumn Header="Состояние" Binding="{Binding State}" Width="115"/>
                 <DataGridTextColumn Header="Представление" Binding="{Binding RegistryView}" Width="105"/>
                 <DataGridTextColumn Header="Источник" Binding="{Binding Source}" Width="2*"/>
             </DataGrid.Columns>
@@ -69,7 +70,7 @@
                     </ItemsControl>
                 </StackPanel>
             </Border>
-            <TextBlock Text="Сбор выполняется без повышения прав. Записи реестра не изменяются; неизвестные источники не сканируются." FontSize="10" Foreground="{DynamicResource TextMuted}" Margin="0,8,0,0"/>
+            <TextBlock Text="Сбор выполняется без повышения прав. Записи реестра не изменяются. RunOnce, папки автозагрузки и задания планировщика пока не входят в охват." FontSize="10" Foreground="{DynamicResource TextMuted}" Margin="0,8,0,0"/>
         </StackPanel>
     </Grid>
 </Window>
