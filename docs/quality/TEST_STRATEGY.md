@@ -14,7 +14,8 @@ The hosted runner is a build gate, not a substitute for final Windows 11 client 
 - Persistence tests: SQLite schema, migrations, rollback, corruption and retention.
 - Architecture tests: dependency direction between projects.
 - Security tests: traversal, junction/symlink/reparse points, long/Unicode paths, locked files, access denied, scan/delete race, malformed IPC, wrong user/session, oversized payload, unsupported protocol and broker allowlist.
-- UI/E2E: navigation, scan/cancel, preview, confirmation, partial failure, keyboard navigation and DPI.
+- UI/E2E for 1.0.0: navigation, dashboard loading/error/unsupported states, startup inventory and approved rollback flows, settings, keyboard navigation and DPI.
+- Cleaner scan/preview/confirmation/security UI tests are post-1.0.0 only and remain blocked by the separate Cleaner safety approvals.
 
 ## Cleaner matrix — future work only
 
