@@ -1,6 +1,8 @@
 # Eclipse SC roadmap
 
-> Status: 2026-12-20. Engineering reference library merged. Initial solution skeleton and Windows CI baseline verified. The first WPF Shell + Dashboard vertical slice is under implementation; no maintenance or mutation features have been implemented.
+Version policy and planned release milestones: [VERSIONING_AND_RELEASE_ROADMAP.md](VERSIONING_AND_RELEASE_ROADMAP.md). Later milestones are candidates, not commitments; 1.0.0 is the only currently defined release scope.
+
+> Status: 2026-12-20. PR #3 and PR #4 documentation merged. WPF Shell + Dashboard implementation is in PR #5; initial CI found formatting failures and the corrected run is pending. No maintenance or mutation feature is verified yet.
 
 ## Phase 0 — Product, architecture and research foundation
 
@@ -19,16 +21,16 @@ Status: In progress
 
 ## Phase 1 — 1.0.0 shell
 
-- [x] Initial WPF shell, MVVM dashboard state, refresh command and centralized dark design tokens (first vertical slice; navigation beyond Dashboard remains pending).
-- [x] Explicit Desktop composition root and global UI/task exception boundaries for the initial shell; structured logging/DI framework selection remains pending.
+- [ ] Initial WPF shell, MVVM dashboard state, refresh command and centralized dark design tokens (PR #5; CI and UI verification pending).
+- [ ] Explicit Desktop composition root and global UI/task exception boundaries for the initial shell (PR #5; CI verification pending); structured logging/DI framework selection remains pending.
 - [ ] Settings storage and SQLite migrations, only after persistence requirements are approved.
 - [x] CI build and baseline tests.
 
 ## Phase 2 — System overview
 
-- [x] Initial read-only OS identity and processor identity/count retrieval.
-- [x] Initial sampled CPU utilization, physical memory and fixed local drive metrics via Windows adapter.
-- [x] Initial Dashboard with loading, success, provider-error and empty-drive states; Windows 11 client verification remains pending.
+- [ ] Initial read-only OS identity and processor identity/count retrieval (PR #5; CI verification pending).
+- [ ] Initial sampled CPU utilization, physical memory and fixed local drive metrics via Windows adapter (PR #5; CI verification pending).
+- [ ] Initial Dashboard with loading, success, provider-error and empty-drive states (PR #5; CI and Windows 11 client verification pending).
 
 ## Phase 3 — Startup Manager
 
