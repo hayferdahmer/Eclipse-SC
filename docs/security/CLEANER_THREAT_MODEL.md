@@ -31,7 +31,7 @@ This model covers the proposed Cleaner only. It does not authorize implementatio
 | User-selected category/root → scanner | User intent is not proof of safe ownership | Reviewed category allowlist; validate category identity and root. |
 | Filesystem namespace → path strings | Paths can be redirected, replaced or resolve differently | Handle-based inspection, volume/root checks, identity revalidation. |
 | Directory entry → target object | Reparse points may redirect normal traversal | Detect FILE_ATTRIBUTE_REPARSE_POINT; do not follow; reject unknown tags. |
-| Scan time → execution time | Concurrent process can replace, move or modify entries | Reopen and revalidate immediately before operation; mismatch means skip. |
+| Scan time → execution time | Concurrent process can replace, move or modify entries after any path-based check | Keep the exact validated object bound through mutation; path re-open + compare + later path delete is insufficient. Prefer a supported same-handle operation; otherwise skip. |
 | Desktop process → OS | Desktop is unprivileged | No elevation for ordinary cleanup; no silent privileged fallback. |
 | Desktop → future broker | IPC input is untrusted | Broker out of scope unless required; typed allowlist, strict ACL/identity/protocol if separately approved. |
 | External data → logs/reports | Paths and errors may contain private information | Local-only reports, bounded retention, path redaction on export. |
@@ -61,9 +61,9 @@ The design does not claim to defend against a fully compromised Windows kernel, 
 |---|---|---|---|
 | TM-01 | Traversal, rooted/device path or separator confusion escapes approved root | Deletion outside category | Reject unexpected path forms; validate containment by handles and volume; adversarial fixtures. |
 | TM-02 | Junction, symlink, mount point or unknown reparse tag redirects traversal | System/user data deletion | Reparse point is terminal skip; inspect without following; tests for file/dir links, dangling links, mount points and unknown tags. |
-| TM-03 | Candidate replaced after scan with a different file or link | TOCTOU deletion | Capture identity and attributes; reopen immediately before action; compare volume serial + file ID; skip mismatch. |
+| TM-03 | Candidate replaced after scan, or replaced after revalidation but before a path-based delete | TOCTOU deletion of a different object | Capture identity; open without following reparse points; verify identity and policy on the handle; perform any mutation against that same handle where supported. A path-based delete after closing the verification handle is not an acceptable proof. Test replacement at both boundaries. |
 | TM-04 | Parent directory replaced or redirected after scan | Root escape | Revalidate relevant parent/root identity; test parent swap and root rename/replacement. |
-| TM-05 | File is in use, locked or concurrently written | Data loss/application failure | Do not force-close handles; no broad sharing override; skip locked/changed files. |
+| TM-05 | File has a conflicting open handle, is concurrently written, or is logically required by an application despite no conflicting handle | Data loss/application failure | Never force-close or weaken sharing. Treat sharing violations as Skip. A successful open is not proof of semantic non-use; require a conservative ownership/retention policy and document residual risk. |
 | TM-06 | Access denied or ACL changes during operation | Partial/incorrect cleanup | No privilege escalation; per-item failure; test deny ACL and ACL mutation. |
 | TM-07 | Exclusion added/changed after preview | User preference bypass | Bind preview to exclusion-policy version; re-evaluate exclusions before action. |
 | TM-08 | Temp root is redirected to network/removable/cloud-backed location | Cross-boundary/provider side effects | Default reject unsupported volume/provider classes; test redirection and unavailable roots. |
@@ -81,7 +81,7 @@ The design does not claim to defend against a fully compromised Windows kernel, 
 3. **Read-only discovery:** scan performs no filesystem mutation.
 4. **No link traversal:** all reparse points are skipped unless separately reviewed.
 5. **No path-only authorization:** strings are labels/addresses, not proof of identity.
-6. **Revalidate immediately:** object identity, root/volume, attributes, age, exclusion and category policy are checked again at operation time.
+6. **Same-object mutation:** object identity, root/volume, attributes, age, exclusion and category policy are checked on an opened handle. The operation must remain bound to that handle; a later path-based delete is not authorized by an earlier check.
 7. **No recursive blind deletion:** never pass an unverified directory to a recursive delete convenience API.
 8. **Fail closed:** unsupported/error/ambiguous means skip.
 9. **No destructive fallback:** no cmd, PowerShell, wildcard command, external utility or privileged retry.
@@ -99,7 +99,7 @@ The Cleaner remains blocked until all gates pass:
 - [ ] Isolated Windows harness and safety guardrails reviewed.
 - [ ] Windows 11 test results include build, runtime patch and filesystem type.
 - [ ] No destructive test can target a real user/system directory.
-- [ ] Preview/exclusion/identity semantics specified.
+- [ ] Preview/exclusion/identity semantics specified, including same-handle mutation and the limits of “in-use” detection.
 - [ ] Residual risks documented and accepted.
 - [ ] User explicitly approves category catalog, threat model and test harness.
 - [ ] Separate implementation proposal and scope review completed.
@@ -113,6 +113,9 @@ The Cleaner remains blocked until all gates pass:
 - Microsoft: [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew).
 - Microsoft: [GetFileInformationByHandleEx](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex).
 - Microsoft: [FILE_ID_INFO](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info).
+- Microsoft: [GetTempPath2W](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppath2w).
+- Microsoft: [SetFileInformationByHandle](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle).
+- Microsoft: [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew).
 - .NET Runtime: [Issue #86249](https://github.com/dotnet/runtime/issues/86249), [Issue #52666](https://github.com/dotnet/runtime/issues/52666).
 
 ## 9. Status
