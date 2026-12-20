@@ -1,12 +1,12 @@
 # ADR-0002: On-demand privileged broker
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 
 ## Context
 Some future system operations may require elevation. Running the whole UI elevated unnecessarily exposes every UI/parser path to admin privileges.
 
-## Decision proposal
+## Decision
 Desktop runs unelevated. For a specific operation requiring elevation, launch a minimal broker through UAC. Communicate over local named pipe with restrictive ACL and a versioned typed allowlist. Broker performs one bounded operation and exits. No permanent Windows service in 1.0.0.
 
 ## Alternatives
