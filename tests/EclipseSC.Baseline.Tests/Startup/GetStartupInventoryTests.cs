@@ -17,7 +17,8 @@ public sealed class GetStartupInventoryTests
                 "\"C:\\Apps\\Example.exe\" --background",
                 "CurrentUser\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
                 StartupEntryScope.CurrentUser,
-                StartupRegistryView.Registry64)],
+                StartupRegistryView.Registry64,
+                StartupEntryState.Unknown)],
             [],
             DateTimeOffset.UtcNow);
         var provider = new FakeStartupInventoryProvider(expected);
