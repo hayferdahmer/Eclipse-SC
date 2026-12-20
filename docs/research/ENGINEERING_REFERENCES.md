@@ -11,7 +11,7 @@ This maintained bibliography prevents invented Windows behavior, undocumented as
 1. **Normative platform sources:** Microsoft Learn, Windows SDK/API documentation, .NET documentation, published support policy and security advisories. These define supported behavior and compatibility constraints.
 2. **Maintained implementation sources:** official .NET runtime, WPF, Windows SDK and tool repositories. Inspect the exact release/tag and issue history. Source code and issues explain behavior but do not override documented API contracts.
 3. **Books and professional references:** useful for concepts, architecture and Windows internals. Check edition and OS coverage; older books are not proof of current Windows 11 behavior.
-4. **Engineering articles and conference material:** useful for alternatives and failure modes. Verify claims against primary documentation and reproducible tests.
+4. **Engineering articles and conference material:** useful for alternatives and failure modes. Verify claims against primary sources and reproducible tests.
 5. **Forums and community discussions:** Stack Overflow, GitHub Issues/Discussions, Microsoft Q&A and Reddit can reveal edge cases. Treat answers as hypotheses, not authority.
 
 A forum answer, AI-generated explanation, benchmark screenshot or marketing claim is never sufficient evidence by itself.
@@ -33,12 +33,23 @@ A forum answer, AI-generated explanation, benchmark screenshot or marketing clai
 
 | Reference | Why it matters |
 |---|---|
+| [Known Folders](https://learn.microsoft.com/en-us/windows/win32/shell/known-folders) | Known Folder IDs replace legacy CSIDL usage for new code; Known Folders may be redirected, including to network locations. Resolve actual locations at runtime and explicitly reject unsupported roots. |
+| [Working with Known Folders in Applications](https://learn.microsoft.com/en-us/windows/win32/shell/working-with-known-folders) | Explains Known Folder APIs and redirection. |
+| [KNOWNFOLDERID](https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid) | Reference for individual Known Folder identifiers and their documented defaults. A default is not proof of the actual user path. |
+| [Configure Storage Sense](https://learn.microsoft.com/en-us/windows/configuration/storage/storage-sense) | Windows has separate configurable policies for user temp files, Downloads, Recycle Bin and cloud-backed content. Eclipse SC must not claim equivalence or override Windows policy. |
+| [cleanmgr](https://learn.microsoft.com/en-gb/windows-server/administration/windows-commands/cleanmgr) | Disk Cleanup describes a one-week age criterion for its Temporary Files category. Treat as a research lead only, not a universal safety guarantee for arbitrary application temp data. |
 | [Reparse Points](https://learn.microsoft.com/en-us/windows/desktop/FileIO/reparse-points) | Reparse points can change normal file-open behavior and may be implemented by filesystem filters. They are not ordinary directories. |
 | [Reparse Points and File Operations](https://learn.microsoft.com/en-us/windows/win32/fileio/reparse-points-and-file-operations) | Explains how file operations interact with reparse points and why traversal must account for them. |
 | [Reparse Point Operations](https://learn.microsoft.com/en-us/windows/win32/fileio/reparse-point-operations) | Documents FILE_ATTRIBUTE_REPARSE_POINT, CreateFile and FILE_FLAG_OPEN_REPARSE_POINT. |
 | [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) | Primary Win32 contract for opening file and directory handles and controlling reparse-point handling. |
+| [GetFileInformationByHandleEx](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex) | Retrieves file metadata through a handle; exact information class and OS/filesystem support must be validated. |
+| [FILE_ID_INFO](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info) | Combines volume serial number and 128-bit file ID to compare identities of open handles on a computer. This is not a substitute for keeping the validated handle bound through a later mutation. |
+| [GetTempPath2W](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppath2w) | Temp-path discovery follows TMP/TEMP/USERPROFILE/Windows fallback for non-SYSTEM processes, preserves symbolic links, and does not validate existence or access. Treat the result as untrusted input. |
+| [.NET Path.GetTempPath](https://learn.microsoft.com/en-us/dotnet/api/system.io.path.gettemppath) | On Windows, invokes GetTempPath2 where available, otherwise GetTempPath. Runtime/OS matrix matters. |
+| [SetFileInformationByHandle](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle) | Documents handle-based file disposition. Evaluate as a candidate for same-object mutation; verify flags, access, reparse behavior and filesystem support before use. |
+| [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) | Documents share modes and FILE_FLAG_OPEN_REPARSE_POINT; sharing behavior is not a universal “application is not using this file” detector. |
 | [Symbolic-link programming considerations](https://learn.microsoft.com/en-us/windows/win32/fileio/symbolic-link-programming-considerations) | Documents symbolic-link edge cases, including dangling links and reparse-point behavior. |
-| [.NET Directory.Delete junction issue #86249](https://github.com/dotnet/runtime/issues/86249) | A confirmed Windows junction bug in recursive deletion. The issue was later closed with a fix targeted at .NET 11; do not assume that fix is present in .NET 10. Verify the exact runtime patch and keep a regression test. |
+| [.NET Directory.Delete junction issue #86249](https://github.com/dotnet/runtime/issues/86249) | A confirmed Windows junction bug in recursive deletion. The issue was closed with a fix targeted at .NET 11; do not assume that fix is present in .NET 10. Verify the exact runtime patch and keep a regression test. |
 | [.NET recursive enumeration and directory links issue #52666](https://github.com/dotnet/runtime/issues/52666) | Discussion of link traversal, cycles and enumeration safety. |
 | [Stack Overflow: symbolic links and junctions in a directory tree](https://stackoverflow.com/questions/20594498/how-to-handle-symbolic-links-and-junction-while-deleting-or-coping-a-folder-tree) | Practical edge-case discussion. Use as a test-case lead; validate with Win32 documentation. |
 | [Stack Overflow: identifying symbolic links in .NET](https://stackoverflow.com/questions/1485155/check-if-a-file-is-real-or-a-symbolic-link) | Discussion of FileAttributes.ReparsePoint and FileSystemInfo.LinkTarget; verify current API semantics before use. |
@@ -112,7 +123,6 @@ Community pages can change, disappear or contain incorrect answers. Record the d
 ## 9. Research-to-implementation workflow
 
 For every non-trivial Windows operation:
-
 1. Write the user-visible requirement and exact behavior the operation must guarantee.
 2. Identify the official Windows/.NET API contract and supported OS/runtime versions.
 3. Read relevant security notes, limitations, return values, error codes and known issues.

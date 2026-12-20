@@ -18,9 +18,9 @@ The hosted runner is a build gate, not a substitute for final Windows 11 client 
 
 ## Cleaner matrix — future work only
 
-Empty/single/nested folders; Unicode/spaces/long paths; locked files; access denied; reparse points escaping root; candidate replaced after scan; exclusions changed; cancellation; partial failure; repeated cleanup idempotence; accurate freed-space report.
+The proposed isolated test environment is specified in [CLEANER_WINDOWS_HARNESS_SPEC.md](CLEANER_WINDOWS_HARNESS_SPEC.md). Its H-01–H-24 matrix is a design inventory, not implemented or passed tests.
 
-No cleaner implementation or destructive filesystem test is part of the current solution skeleton.
+No Cleaner test project, production code or destructive filesystem test is part of the current solution skeleton. Any future destructive integration test must run only against a fixture-owned synthetic sandbox, with outside-root sentinels and identity-checked teardown.
 
 ## Startup matrix — future work only
 
