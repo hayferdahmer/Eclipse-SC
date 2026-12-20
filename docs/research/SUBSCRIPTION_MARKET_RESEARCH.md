@@ -105,7 +105,7 @@ Observations:
 2. **Do not compare RUB prices directly with localized EUR/USD promotions.** Compare like-for-like annual total, number of devices, renewal price, taxes, included features, and purchase market.
 3. **Show full prepaid total prominently.** Monthly equivalent is secondary information.
 4. **Clarify annual duration.** The 365-day price is calculated as 12 monthly units with 30% discount; explicitly disclose 365 days of access.
-5. **Resolve the trial discount conflict.** The ordinary 365-day plan already has a 30% discount. A post-trial 30% offer is therefore the same price, not an extra discount. Do not claim otherwise or stack discounts silently.
+5. **Apply the approved promotion and loyalty rules consistently.** Standard 180-day and 365-day terms retain 10% and 30% discounts. The 14-day post-Trial offer is a standalone exception: 50% off annual Privilege or 25% off annual Owner, with no Streak or bonus-balance redemption. Other approved loyalty/event discounts combine additively against list price, but total ordinary savings—including redeemed bonus balance—must not exceed 40%.
 6. **Keep the free tier credible.** Do not remove essential safety, diagnostic truth, or access to local history to force an upgrade.
 7. **Consider business volume pricing only after validating support costs.** Corporate includes user management and fleet-level reporting; it should not be priced as 20 copies of a consumer utility without accounting for admin/support obligations.
 8. **Consider regional pricing.** RUB, EUR, and other markets need separate price catalogs, tax treatment, payment availability, and refund terms.
@@ -142,7 +142,19 @@ These sources are engineering/product risk flags, not legal advice. Obtain quali
 - Competitor price pages do not establish customer willingness to pay for Eclipse SC.
 - No Russian market survey, conversion test, cohort analysis, or cost-of-support data was available in this research snapshot.
 
-## 8. Recommended commercial conclusion
+## 8. Approved promotion policy and remaining validation
+
+The product owner has approved the following policy for specification purposes:
+- Cashback bonus credit: FREE 5%, Privilege 15%, Owner 20%.
+- Streak: +2 percentage points for each successful renewal toward the next renewal, capped at 25%.
+- Standard term discounts: 180 days 10%; 365 days 30%.
+- Ordinary compatible discounts and redeemed bonus balance share a 40% maximum total reduction from undiscounted list price.
+- The 14-day post-Trial conversion offer is standalone: annual Privilege 50% off or annual Owner 25% off, and cannot combine with Streak or bonus balance.
+- Additional approved events: one-year cumulative paid Privilege/Owner usage (15% Privilege / 10% Owner), birthday (15% / 10%, DOB entered once and locked; minimum one-month eligibility delay), and five-year cumulative paid usage (35% / 20%). Anniversary and birthday offers cannot be combined in one transaction.
+
+These are product-policy decisions, not market-validated price conclusions. The cashback funding cost, expected redemption liability, promotion abuse, tax/accounting treatment of promotional credits, customer conversion, and support economics still require validation. The exact bonus calculation base, expiry, streak reset rules, and refund/chargeback treatment must be specified before implementation.
+
+## 9. Recommended commercial conclusion
 
 Keep the proposed RUB price ladder as a launch hypothesis while the product is being built. Do not treat it as final. Privilege must justify its price with accurate diagnostics and useful monitoring; Owner must justify its premium with proven supported hardware tuning; Corporate must justify its price with reliable seat administration and organizational reporting.
 
