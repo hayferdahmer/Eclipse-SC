@@ -24,10 +24,8 @@ public sealed record StartupEntry(
     string Command,
     string Source,
     StartupEntryScope Scope,
-    StartupRegistryView RegistryView)
-{
-    public StartupEntryState State => StartupEntryState.Unknown;
-}
+    StartupRegistryView RegistryView,
+    StartupEntryState State);
 
 public sealed record StartupInventorySnapshot(
     IReadOnlyList<StartupEntry> Entries,
