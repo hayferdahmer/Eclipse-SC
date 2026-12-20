@@ -1,7 +1,7 @@
 # Junk Cleaner — threat model
 
 > Status: **Draft for review — implementation blocked.**
-> Scope: proposed non-elevated, per-user Cleaner in Eclipse SC 1.0.0.
+> Scope: potential post-1.0.0 non-elevated, per-user Cleaner; all cleanup/deletion is excluded from Eclipse SC 1.0.0.
 > Target: Windows 11 x64, .NET 10.
 > Research baseline: 2026-12-20.
 
@@ -53,7 +53,7 @@ This is primarily a safety model, not a malware-removal feature. It considers:
 - Filesystem/provider errors, access denial, disk disconnection, cancellation and partial I/O.
 - A compromised or incorrectly elevated process, if a privileged component is ever introduced.
 
-The design does not claim to defend against a fully compromised Windows kernel, malicious administrator, storage firmware compromise or arbitrary code execution inside Eclipse SC. Such cases are outside the 1.0.0 threat boundary and must not justify weakening ordinary safety controls.
+The design does not claim to defend against a fully compromised Windows kernel, malicious administrator, storage firmware compromise or arbitrary code execution inside Eclipse SC. Such cases are outside the potential future Cleaner threat boundary and must not justify weakening ordinary safety controls.
 
 ## 5. Threat scenarios and mitigations
 
