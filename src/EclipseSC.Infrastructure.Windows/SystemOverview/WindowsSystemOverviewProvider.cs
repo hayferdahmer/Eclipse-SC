@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
 using EclipseSC.Application.SystemOverview;
@@ -136,7 +135,7 @@ public sealed class WindowsSystemOverviewProvider : ISystemOverviewProvider
     }
 
     private static ulong ToUInt64(System.Runtime.InteropServices.ComTypes.FILETIME value) =>
-        ((ulong)value.dwHighDateTime << 32) | value.dwLowDateTime;
+        ((ulong)(uint)value.dwHighDateTime << 32) | (uint)value.dwLowDateTime;
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
     private struct MemoryStatusEx
