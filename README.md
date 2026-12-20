@@ -10,7 +10,8 @@
 - Least privilege: UI без elevation; права выдаются только конкретной операции.
 - Local-first: данные локальные, telemetry не включена по умолчанию.
 - Documented development: решения, требования, тесты и релизные отчёты хранятся здесь.
-- Verified functionality: функция готова только после реализации, тестов и актуализации документации.\n- Read-only first: Dashboard не меняет настройки Windows и не требует elevation.
+- Verified functionality: функция готова только после реализации, тестов и актуализации документации.
+- Read-only first: Dashboard не меняет настройки Windows и не требует elevation.
 
 ## Технологии
 C# / .NET 10 LTS, WPF + MVVM, modular monolith, SQLite (будет добавлена вместе с persistence feature), Windows APIs, GitHub Actions.
