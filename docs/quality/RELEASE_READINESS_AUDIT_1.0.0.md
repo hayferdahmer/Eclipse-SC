@@ -127,7 +127,7 @@ Do not turn on trimming, Native AOT or single-file publishing merely to reduce s
 - Publish a release verification report with exact commit, SDK/runtime, OS build, test counts, skipped tests, artifact hashes and known limitations.
 - Create the 1.0.0 tag only after all release gates pass.
 
-## 5.1 Deep review of the engineering baseline
+## 6. Deep review of the engineering baseline
 
 The following are not current build failures; they are release-hardening gaps found by inspecting the solution, project files and workflow.
 
@@ -153,7 +153,7 @@ The following are not current build failures; they are release-hardening gaps fo
 
 These findings are planning requirements, not evidence that the current baseline CI failed. Do not combine them into one broad infrastructure rewrite; address them in small changes with their own verification.
 
-## 6. Required automated gates
+## 7. Required automated gates
 
 The current CI is insufficient for release. Extend it in small, independently verifiable changes:
 - restore and format verification;
@@ -168,7 +168,7 @@ The current CI is insufficient for release. Extend it in small, independently ve
 
 Do not make tests pass by suppressing warnings, skipping security cases, or retrying unknown failures. Infrastructure retries must preserve the first failure and its logs.
 
-## 7. Release acceptance checklist
+## 8. Release acceptance checklist
 
 - [ ] Product scope and supported OS matrix approved.
 - [ ] No contradiction between feature claims and implemented behavior.
@@ -184,7 +184,7 @@ Do not make tests pass by suppressing warnings, skipping security cases, or retr
 - [ ] Release tag points to the verified commit.
 - [ ] Cleaner is explicitly absent from 1.0.0 feature claims and UI.
 
-## 8. Source references
+## 9. Source references
 
 - [.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy).
 - [Install .NET on Windows — supported OS matrix](https://learn.microsoft.com/dotnet/core/install/windows).
@@ -193,6 +193,6 @@ Do not make tests pass by suppressing warnings, skipping security cases, or retr
 - [Windows app distribution choices](https://learn.microsoft.com/windows/apps/package-and-deploy/choose-distribution-path).
 - [Cleaner safety design PR #3](https://github.com/hayferdahmer/Eclipse-SC/pull/3).
 
-## 9. Status
+## 10. Status
 
 This audit is documentation-only. It does not implement features, authorize Cleaner code, change the default branch, merge PR #3, create a release tag, or claim 1.0.0 is ready.
