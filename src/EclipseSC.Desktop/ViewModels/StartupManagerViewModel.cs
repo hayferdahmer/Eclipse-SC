@@ -54,7 +54,9 @@ public sealed class StartupManagerViewModel : ObservableObject, IDisposable
 
         try
         {
-            var snapshot = await _getStartupInventory.ExecuteAsync(_lifetime.Token);
+            var snapshot = await Task.Run(
+                () => _getStartupInventory.ExecuteAsync(_lifetime.Token),
+                _lifetime.Token);
             Entries.Clear();
             foreach (var entry in snapshot.Entries.OrderBy(entry => entry.Name, StringComparer.OrdinalIgnoreCase))
             {
@@ -104,6 +106,7 @@ public sealed class StartupEntryViewModel(StartupEntry entry)
     public string Name { get; } = entry.Name;
     public string Command { get; } = entry.Command;
     public string Scope { get; } = entry.Scope == StartupEntryScope.CurrentUser ? "Текущий пользователь" : "Все пользователи";
+    public string State { get; } = entry.State == StartupEntryState.Unknown ? "Не определено" : "Неизвестно";
     public string RegistryView { get; } = entry.RegistryView switch
     {
         StartupRegistryView.Registry32 => "32-bit",
