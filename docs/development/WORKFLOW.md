@@ -21,6 +21,15 @@
 9. Открыть PR с summary, test evidence, рисками и ссылками на docs.
 10. Merge только после прохождения обязательных проверок.
 
+## CI baseline
+The Windows workflow currently performs:
+- Restore using the pinned .NET 10 SDK policy (global.json with feature-band roll-forward).
+- dotnet format verification; it must never rewrite or commit files.
+- Release build of the full solution.
+- Baseline MSTest execution and TRX artifact upload.
+
+A green baseline pipeline proves only that the current skeleton builds and its runtime baseline tests pass. It does not certify Windows 11 compatibility or any unimplemented product feature. Add feature-specific tests with each vertical slice.
+
 ## Commits
 Conventional Commits: feat(cleaner): ..., fix(startup): ..., docs(architecture): ..., test(cleaner): ..., chore(ci): ... . Коммиты сфокусированные; форматирование не смешивать с логикой.
 

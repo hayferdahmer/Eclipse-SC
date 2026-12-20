@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>EclipseSC.Infrastructure.Persistence</RootNamespace>
+    <AssemblyName>EclipseSC.Infrastructure.Persistence</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EclipseSC.Application\EclipseSC.Application.csproj" />
+    <ProjectReference Include="..\EclipseSC.Domain\EclipseSC.Domain.csproj" />
+  </ItemGroup>
+</Project>

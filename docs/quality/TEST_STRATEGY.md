@@ -1,25 +1,39 @@
 # Test strategy and quality gates
 
-## Слои
-- Domain unit tests: policy и предметные правила без Windows зависимостей.
-- Application unit tests: orchestration через fake ports, cancellation, exclusions, partial failures.
-- Windows integration tests: изолированные временные каталоги и synthetic startup entries на поддерживаемых Windows runners/VM.
-- Persistence tests: SQLite schema, migrations, rollback, corruption и retention.
-- Architecture tests: dependency direction между проектами.
-- Security tests: traversal, junction/symlink/reparse points, long/Unicode paths, locked files, access denied, scan/delete race, malformed IPC, wrong user/session, oversized payload, unsupported protocol и broker allowlist.
-- UI/E2E: navigation, scan/cancel, preview, confirmation, partial failure, keyboard navigation и DPI.
+## Current baseline
 
-## Cleaner matrix
+The initial CI runs on a GitHub-hosted Windows runner and verifies restore, formatting, Release build and the baseline MSTest suite. The first two baseline tests confirm that the test assembly targets .NET 10 and executes on the .NET 10 runtime. They do not claim that product features are tested or implemented.
+
+The hosted runner is a build gate, not a substitute for final Windows 11 client verification. Release candidates must also be exercised on the explicitly supported Windows 11 environment.
+
+## Planned test layers
+
+- Domain unit tests: policy and domain rules without Windows dependencies.
+- Application unit tests: orchestration through fake ports, cancellation, exclusions, partial failures.
+- Windows integration tests: isolated temporary directories and synthetic startup entries on supported Windows runners/VMs.
+- Persistence tests: SQLite schema, migrations, rollback, corruption and retention.
+- Architecture tests: dependency direction between projects.
+- Security tests: traversal, junction/symlink/reparse points, long/Unicode paths, locked files, access denied, scan/delete race, malformed IPC, wrong user/session, oversized payload, unsupported protocol and broker allowlist.
+- UI/E2E: navigation, scan/cancel, preview, confirmation, partial failure, keyboard navigation and DPI.
+
+## Cleaner matrix — future work only
+
 Empty/single/nested folders; Unicode/spaces/long paths; locked files; access denied; reparse points escaping root; candidate replaced after scan; exclusions changed; cancellation; partial failure; repeated cleanup idempotence; accurate freed-space report.
 
-## Startup matrix
+No cleaner implementation or destructive filesystem test is part of the current solution skeleton.
+
+## Startup matrix — future work only
+
 Each supported source/type; missing/malformed target; already enabled/disabled; cancel; backup before mutation; restore original value; write/verification failure; unknown/system/security entry remains untouched.
 
 ## CI gates
-Restore; format check only (CI не переписывает source); Debug/Release build; analyzers and dependency vulnerability review; unit + architecture tests; Windows integration/security tests; installer validation when available; publish test results and artifact provenance.
 
-## Правила
-Destructive tests никогда не используют реальные системные каталоги или реальную автозагрузку host machine. Flaky tests не засчитываются. Retry только для известных transient infrastructure failures с сохранением первого результата. Skipped test не pass. Critical/High security и data-loss defects блокируют release.
+Restore; format check only (CI never rewrites source); Debug/Release build as appropriate; analyzers and dependency vulnerability review; unit + architecture tests; Windows integration/security tests; installer validation when available; publish test results and artifact provenance.
+
+## Rules
+
+Destructive tests never use real system directories or the host's real startup configuration. Flaky tests do not count as passing. Retry only known transient infrastructure failures while preserving the first result. Skipped tests are not passes. Critical/High security and data-loss defects block release.
 
 ## Release evidence
+
 Commit SHA/tag; supported OS matrix; SDK/runtime; workflow links; test counts/skips; security review; installer/signature verification; known limitations.

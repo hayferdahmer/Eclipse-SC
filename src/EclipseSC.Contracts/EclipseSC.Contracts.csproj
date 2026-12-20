@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>EclipseSC.Contracts</RootNamespace>
+    <AssemblyName>EclipseSC.Contracts</AssemblyName>
+  </PropertyGroup>
+</Project>
