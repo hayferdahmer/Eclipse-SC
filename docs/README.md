@@ -7,7 +7,7 @@
 - development/ — Git, стандарты кода и правила документации.
 - design/ — дизайн-система, ассеты и лицензии.
 - research/ — инженерные референсы и политика технического исследования.
-- quality/ — тестовая стратегия и verification reports.
+- quality/ — тестовая стратегия и verification reports. [Аудит готовности 1.0.0](quality/RELEASE_READINESS_AUDIT_1.0.0.md).
 - roadmap/ — этапы и состояние работ.
 - releases/ — материалы конкретных релизов.
 
