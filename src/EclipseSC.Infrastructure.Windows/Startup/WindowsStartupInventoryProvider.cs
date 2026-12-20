@@ -90,6 +90,12 @@ public sealed class WindowsStartupInventoryProvider : IStartupInventoryProvider
     {
         try
         {
+            if (string.IsNullOrWhiteSpace(valueName))
+            {
+                warnings.Add("Обнаружена запись с пустым именем; она пропущена.");
+                return;
+            }
+
             var value = runKey.GetValue(
                 valueName,
                 null,
