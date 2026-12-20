@@ -5,7 +5,7 @@
 > Target if separately reconsidered: Windows 11 x64, .NET 10.
 > Research baseline: 2026-12-20.
 
-This document defines candidate targets and exclusions for a possible future Cleaner. It is a product/security boundary, not permission to implement deletion. Every candidate remains disabled until its exact Windows behavior, ownership, test evidence and UX are reviewed. This catalog is not part of the 1.0.0 feature commitment.
+This document defines candidate targets and exclusions for a future Cleaner. It is a product/security boundary, not permission to implement deletion. Every candidate remains disabled until its exact Windows behavior, ownership, test evidence and UX are reviewed.
 
 ## 1. Decision rules
 
@@ -25,7 +25,7 @@ If any requirement is unclear, the category remains Deferred or Rejected. A fold
 
 | ID | Candidate | Proposed scope | Current status | Main concern |
 |---|---|---|---|---|
-| CAND-01 | Current user's temporary directory | No deletion scope defined; not in 1.0.0. Investigation only if separately authorized after 1.0.0. | **Deferred — excluded from 1.0.0** | `TMP`/`TEMP` redirection, symbolic links, ACL/ownership ambiguity, concurrent use and TOCTOU. |
+| CAND-01 | Current user's temporary directory | No deletion scope defined; excluded from 1.0.0. Investigation only if separately authorized after 1.0.0. | **Deferred — excluded from 1.0.0** | `TMP`/`TEMP` redirection, symbolic links, ACL/ownership ambiguity, concurrent use and TOCTOU. |
 | CAND-02 | Eclipse SC-owned transient workspace | Only files created by Eclipse SC in a dedicated, versioned, app-owned cache/temp subdirectory with a documented manifest and lifecycle. | Candidate; not approved; not in 1.0.0 | Ownership must be provable; no shared parent or guessed filename patterns. |
 | CAND-03 | Third-party application temporary data | No third-party app locations in 1.0.0. | Rejected for 1.0.0 | No universal ownership/liveness contract; broad app-data cleanup risks settings, state, sessions and caches. |
 
@@ -57,3 +57,53 @@ Do not create a cache directory or storage dependency solely to make this catego
 ## 3. Explicit exclusions for 1.0.0
 
 All file cleanup and deletion functionality is excluded from 1.0.0, including every candidate above. Additional exclusions:
+
+| Excluded area | Decision | Reason |
+|---|---|---|
+| Downloads, Desktop, Documents, Pictures, Videos, Music | Excluded | User-authored/retained content; Storage Sense's separate configurable policy is not permission for Eclipse SC to delete it. |
+| Recycle Bin | Excluded | Permanent deletion and restore semantics belong to Windows/user workflow. |
+| Browser caches, cookies, passwords, sessions, profiles | Excluded | Authentication/session state and privacy-sensitive app-owned data. |
+| Game launchers, game caches, saves, mods and shader caches | Excluded | May contain user state, downloads or rebuild state; no per-app ownership contract in 1.0.0. |
+| Windows Update/Delivery Optimization caches and servicing data | Excluded | OS-managed maintenance and update reliability. |
+| WinSxS, Windows Installer cache, DriverStore, Prefetch, System Volume Information, restore points | Excluded | System-managed or recovery-critical content. |
+| Crash dumps, diagnostic logs, ETW traces | Excluded by default | May be required for diagnosis; no retention/consent model in 1.0.0. |
+| AppData\Roaming and arbitrary LocalAppData subtrees | Excluded | Contains settings, databases, sessions and application-owned state. |
+| Shared/public temp locations and other users' profiles | Excluded | Cross-user boundary and elevated access risk. |
+| Network shares, redirected roots, removable media, cloud placeholders | Excluded pending separate review | Different identity, availability, reparse and provider semantics. |
+| Any system-wide or elevated cleanup | Excluded | 1.0.0 desktop remains unelevated; no general-purpose privileged cleaner. |
+
+## 4. Path and identity requirements
+
+- Known Folder paths must be obtained through the platform's supported Known Folder mechanism; default path strings are not authoritative because Known Folders can be redirected, including to network locations.
+- A path string is not an object identity. Future implementation must define handle-based identity checks, root/volume containment and how the validated handle remains bound to the exact object through the mutation.
+- Reparse points must be detected without following them and treated as terminal skip objects. Do not traverse or recursively delete through them.
+- Scan is read-only. Preview is advisory and does not authorize later deletion by itself.
+- Reopening a path, comparing its File ID, closing the handle and then deleting by path leaves a race window. The design must evaluate a handle-based disposition operation (for example `SetFileInformationByHandle`) on the same validated handle, with required access and reparse semantics, and prove support on the target filesystem. If safe same-handle mutation cannot be demonstrated, do not delete that item.
+- Unknown attributes, tags, errors or filesystem behavior mean skip and report.
+- No command shell, wildcard deletion or external cleaner process.
+
+## 5. Storage Sense relationship
+
+Windows Storage Sense has independent settings for user temporary files, Downloads, Recycle Bin, cloud-backed content and execution cadence. Eclipse SC must not change Storage Sense settings, override policy, or imply its own candidate rules are equivalent to Windows policy. In 1.0.0, Storage Sense remains owned by Windows.
+
+## 6. Required evidence per category
+
+Before approval, attach official API/Windows references and date checked; root-resolution/redirection policy; ownership/liveness analysis; exact positive and negative rules; threat mapping; harness test IDs/results on Windows 11; UX wording; and an explicit Approved, Deferred or Rejected decision.
+
+## 7. References
+
+- Microsoft: [Known Folders](https://learn.microsoft.com/en-us/windows/win32/shell/known-folders).
+- Microsoft: [Working with Known Folders in Applications](https://learn.microsoft.com/en-us/windows/win32/shell/working-with-known-folders).
+- Microsoft: [KNOWNFOLDERID](https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid).
+- Microsoft: [Configure Storage Sense](https://learn.microsoft.com/en-us/windows/configuration/storage/storage-sense).
+- Microsoft: [cleanmgr](https://learn.microsoft.com/en-gb/windows-server/administration/windows-commands/cleanmgr) — Disk Cleanup's description of temporary files; candidate lead, not a universal safety guarantee.
+- Microsoft: [Reparse Point Operations](https://learn.microsoft.com/en-us/windows/win32/fileio/reparse-point-operations).
+- Microsoft: [GetFileInformationByHandleEx](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex).
+- Microsoft: [FILE_ID_INFO](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info).
+- Microsoft: [GetTempPath2W](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppath2w) — environment-variable resolution, preserved symbolic links, and no existence/access validation.
+- .NET: [Path.GetTempPath](https://learn.microsoft.com/en-us/dotnet/api/system.io.path.gettemppath) — uses GetTempPath2 where available and GetTempPath otherwise.
+- Microsoft: [SetFileInformationByHandle](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle) — handle-based file information changes; exact disposition behavior must be validated before selection.
+- Microsoft: [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) — sharing modes and FILE_FLAG_OPEN_REPARSE_POINT semantics.
+- .NET Runtime: [Issue #86249](https://github.com/dotnet/runtime/issues/86249) and [Issue #52666](https://github.com/dotnet/runtime/issues/52666).
+
+A link in this document is supporting research, not a claim that the category or implementation has been approved.
