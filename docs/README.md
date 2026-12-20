@@ -8,7 +8,7 @@
 - development/ — Git, стандарты кода и правила документации.
 - design/ — дизайн-система, ассеты и лицензии.
 - research/ — инженерные референсы и политика технического исследования.
-- quality/ — тестовая стратегия и verification reports. Cleaner harness: [CLEANER_WINDOWS_HARNESS_SPEC.md](quality/CLEANER_WINDOWS_HARNESS_SPEC.md).
+- quality/ — тестовая стратегия и verification reports. Cleaner harness: [CLEANER_WINDOWS_HARNESS_SPEC.md](quality/CLEANER_WINDOWS_HARNESS_SPEC.md); design review: [CLEANER_DESIGN_REVIEW.md](quality/CLEANER_DESIGN_REVIEW.md).
 - roadmap/ — этапы и состояние работ.
 - releases/ — материалы конкретных релизов.
 
