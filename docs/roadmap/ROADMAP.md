@@ -1,6 +1,6 @@
 # Eclipse SC roadmap
 
-> Status: 2026-12-20. Engineering reference library merged. Initial solution and Windows CI are under review. No maintenance features have been implemented.
+> Status: 2026-12-20. Engineering reference library merged. Initial solution skeleton and Windows CI baseline verified. No maintenance features have been implemented.
 
 ## Phase 0 — Product, architecture and research foundation
 Status: In progress
@@ -10,7 +10,7 @@ Status: In progress
 - [x] Git workflow, documentation and test strategy.
 - [x] Design system and third-party asset policy.
 - [x] Engineering reference library and research policy merged in PR #1.
-- [ ] Initial solution skeleton and Windows CI verified.
+- [x] Initial solution skeleton and Windows CI verified in PR #2; [verification report](../quality/verification/2026-12-20-initial-windows-ci.md).
 - [ ] CI required checks and main branch protection.
 - [ ] Dependency baseline and code analyzers review.
 
@@ -18,7 +18,7 @@ Status: In progress
 - [ ] WPF shell, MVVM, navigation and approved design system.
 - [ ] Dependency injection, logging and exception boundaries.
 - [ ] Settings storage and SQLite migrations.
-- [ ] CI build and unit test baseline.
+- [x] CI build and unit test baseline.
 
 ## Phase 2 — System overview
 - [ ] OS/system information.
