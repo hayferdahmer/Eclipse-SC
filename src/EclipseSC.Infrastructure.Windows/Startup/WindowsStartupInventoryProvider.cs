@@ -117,7 +117,8 @@ public sealed class WindowsStartupInventoryProvider : IStartupInventoryProvider
                 command,
                 source,
                 scope,
-                displayView));
+                displayView,
+                StartupEntryState.Unknown));
         }
         catch (Exception exception) when (IsExpectedRegistryException(exception))
         {
