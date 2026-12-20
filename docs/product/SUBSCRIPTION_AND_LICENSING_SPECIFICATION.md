@@ -153,7 +153,7 @@ Recommended trial policy:
 - Trial begins when the user completes account verification and activates the first device, rather than merely opening a registration form. The UI must explain the start event.
 - No payment method required.
 - No automatic conversion or charge at trial end.
-- Trial is not transferable to another account or device.
+- Trial cannot be transferred to another account. If the user's computer is replaced or reinstalled, the same account may use the standard device-transfer/recovery process; only one trial device slot may be active at a time.
 - Repeat-trial abuse may be investigated using proportionate server-side risk signals; do not use invasive fingerprinting or collect unrelated hardware data.
 - Trial grants Privilege only, not Owner or Corporate.
 
@@ -342,7 +342,7 @@ All authenticated operations require authorization checks on the server. Client-
 - The server issues a signed entitlement lease containing account/organization reference, device ID, plan, feature claims, issued-at, not-before, expiry, and schema/version.
 - The signing private key stays server-side in a managed secret store/KMS/HSM. The desktop embeds only the public verification key.
 - Do not use a shared HMAC secret embedded in the desktop client.
-- Tokens are bound to the registered device key and are not portable to another PC.
+- Tokens are bound to the registered device key and are not portable to another PC. The client must prove possession of the device private key when refreshing or using an online entitlement; a copied lease file alone must not be sufficient for a new activation.
 - Online validation is required at first activation and periodically thereafter.
 - Recommended initial refresh interval: at application startup when online and at least once every 24 hours while the app is in use.
 - Recommended offline grace: up to 72 hours after the last successful server validation. After grace expires, paid-only features become unavailable; FREE remains usable.
