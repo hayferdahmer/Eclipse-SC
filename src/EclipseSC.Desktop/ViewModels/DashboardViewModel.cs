@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
 using EclipseSC.Application.SystemOverview;
-using EclipseSC.Domain.SystemOverview;
 using EclipseSC.Desktop.Infrastructure;
+using EclipseSC.Domain.SystemOverview;
 
 namespace EclipseSC.Desktop.ViewModels;
 
