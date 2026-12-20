@@ -12,7 +12,8 @@ Status: In progress
 - [x] Design system and third-party asset policy.
 - [x] Engineering reference library and research policy merged in PR #1.
 - [x] Initial solution skeleton and Windows CI verified in PR #2; [verification report](../quality/verification/2026-12-20-initial-windows-ci.md).
-- [ ] Cleaner category/threat-model/harness approval (PR #3 remains Draft).
+- [x] 1.0.0 Cleaner decision: CAND-01 Deferred; all file-cleanup/deletion functionality excluded from 1.0.0.
+- [ ] Cleaner catalog/threat-model/harness review for any post-1.0.0 proposal (PR #3 remains Draft).
 - [ ] CI required checks and main branch protection.
 - [ ] Dependency baseline and code analyzers review.
 
@@ -29,19 +30,7 @@ Status: In progress
 - [ ] CPU/RAM/disk metrics.
 - [ ] Dashboard and unsupported-data states.
 
-## Phase 3 — Safe Cleaner — blocked pending safety approval
-
-- [ ] Review and approve exact cleanup categories and per-category ownership.
-- [ ] Review and approve threat model and residual risks.
-- [ ] Review and approve isolated Windows harness specification.
-- [ ] Implement the isolated harness only after approval.
-- [ ] Run harness on a disposable Windows 11 environment and publish evidence.
-- [ ] Separate authorization for Cleaner production implementation.
-- [ ] Read-only scan, preview, safe execution and per-item reporting only after all gates pass.
-
-**Current gate:** no category is approved for deletion. CAND-01 remains Deferred in the current safety proposal. No Cleaner production code, test fixtures or destructive filesystem operations exist.
-
-## Phase 4 — Startup Manager
+## Phase 3 — Startup Manager
 
 - [ ] Supported source inventory.
 - [ ] Read-only enumeration.
@@ -49,7 +38,7 @@ Status: In progress
 - [ ] Restore and verification.
 - [ ] System/security/unknown entry exclusions.
 
-## Phase 5 — Release hardening
+## Phase 4 — Release hardening
 
 - [ ] Local settings, activity/history and diagnostic export.
 - [ ] Accessibility, DPI and UI/E2E verification.
@@ -59,10 +48,14 @@ Status: In progress
 - [ ] Clean Windows 11 x64 verification.
 - [ ] Full 1.0.0 verification report, checksums and release tag.
 
+## Later — Cleaner (not part of 1.0.0)
+
+CAND-01 remains Deferred. Any future Cleaner work requires a separate product decision and approval of the category catalog, threat model, isolated harness and disposable Windows 11 evidence. Do not infer implementation authorization from PR #3's documentation CI.
+
 ## Later — RASKOL Ultimate
 
 Gaming profiles, advanced sensor support and explainable performance recommendations are future work, not 1.0.0.
 
 ## Scope guard
 
-Do not claim a feature is implemented because its project boundary or interface exists. Do not begin Cleaner harness code or Cleaner production code until the category catalog, threat model and harness are reviewed and explicitly approved. Do not add a Privileged Broker, SQLite dependency, logging framework, installer or other package merely because the architecture anticipates it; require a feature need and reviewed decision first.
+Do not claim a feature is implemented because its project boundary or interface exists. Do not begin Cleaner harness code or Cleaner production code without explicit approval of the category catalog, threat model and harness. Do not add a Privileged Broker, SQLite dependency, logging framework, installer or other package merely because the architecture anticipates it; require a feature need and reviewed decision first.
