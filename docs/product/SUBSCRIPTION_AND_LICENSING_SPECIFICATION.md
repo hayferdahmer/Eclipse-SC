@@ -222,7 +222,7 @@ The following events are currently in scope; do not add further campaigns withou
 
 Paid-usage milestones are cumulative time across Privilege and Owner, not necessarily continuous. FREE time does not count. A break in paid service does not erase previously accumulated eligible time.
 
-If birthday and one-year anniversary offers are available at the same time, the user may choose only one; they cannot be combined. More generally, only one event promotion may be selected for a single transaction unless a future rule explicitly says otherwise.
+If a birthday offer and a paid-usage anniversary offer (one-year or five-year milestone) are available at the same time, the user may choose only one; they cannot be combined. The relationship between the one-year and five-year milestone offers when both eligibility thresholds are met must be resolved before implementation; do not add their percentages together by assumption.
 
 #### Discount calculation and ceiling
 
