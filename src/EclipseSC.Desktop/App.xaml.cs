@@ -1,7 +1,9 @@
 using System.Windows;
 using System.Windows.Threading;
+using EclipseSC.Application.Startup;
 using EclipseSC.Application.SystemOverview;
 using EclipseSC.Desktop.ViewModels;
+using EclipseSC.Infrastructure.Windows.Startup;
 using EclipseSC.Infrastructure.Windows.SystemOverview;
 
 namespace EclipseSC.Desktop;
@@ -17,8 +19,10 @@ public partial class App : System.Windows.Application
 
         var provider = new WindowsSystemOverviewProvider();
         var useCase = new GetSystemOverview(provider);
+        var startupProvider = new WindowsStartupInventoryProvider();
+        var startupUseCase = new GetStartupInventory(startupProvider);
         var viewModel = new DashboardViewModel(useCase);
-        var window = new MainWindow(viewModel);
+        var window = new MainWindow(viewModel, startupUseCase);
         MainWindow = window;
         window.Show();
     }
