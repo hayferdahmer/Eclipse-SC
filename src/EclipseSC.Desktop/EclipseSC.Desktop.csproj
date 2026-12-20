@@ -3,6 +3,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <RootNamespace>EclipseSC.Desktop</RootNamespace>
     <AssemblyName>EclipseSC.Desktop</AssemblyName>
   </PropertyGroup>

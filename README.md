@@ -2,7 +2,7 @@
 
 **Eclipse System Care** — Windows-приложение для диагностики и безопасного обслуживания компьютера. Очистка файлов не входит в объём версии 1.0.0; см. [объём релиза](docs/product/RELEASE_1.0.0_SCOPE.md).
 
-Текущий этап: начальный solution skeleton и Windows CI. Функции обслуживания пока не реализованы. Документация в репозитории — источник истины.
+Текущий этап: первый вертикальный срез WPF Shell + Dashboard — read-only сведения об ОС, CPU, RAM и фиксированных локальных дисках. GitHub Actions run #39 прошёл на PR head `b94b9a96bb6f880cd3e04fa1b97c72a1ef9cd283`; последующая коррекция расчёта свободного места дисков ожидает отдельного CI. Проверка на чистой Windows 11 x64 клиентской системе ещё ожидается. Startup Manager и другие функции обслуживания пока не реализованы. Документация в репозитории — источник истины.
 
 ## Принципы
 - Safety first: scan и preview до удаления.
@@ -11,6 +11,7 @@
 - Local-first: данные локальные, telemetry не включена по умолчанию.
 - Documented development: решения, требования, тесты и релизные отчёты хранятся здесь.
 - Verified functionality: функция готова только после реализации, тестов и актуализации документации.
+- Read-only first: Dashboard не меняет настройки Windows и не требует elevation.
 
 ## Технологии
 C# / .NET 10 LTS, WPF + MVVM, modular monolith, SQLite (будет добавлена вместе с persistence feature), Windows APIs, GitHub Actions.
@@ -46,6 +47,7 @@ GitHub Actions выполняет restore, format verification, Release build и
 - [Политика сторонних ассетов](docs/design/ASSET_POLICY.md)
 - [Реестр ассетов](docs/design/ASSET_REGISTER.md)
 - [Roadmap](docs/roadmap/ROADMAP.md)
+- [Политика версий и план релизов](docs/roadmap/VERSIONING_AND_RELEASE_ROADMAP.md)
 
 Референсы UX: CCleaner, Advanced SystemCare и другие утилиты. Изучаем сценарии и удобство, не копируем код, графику, тексты или брендинг. Не реализованные функции не описываем как доступные.
 

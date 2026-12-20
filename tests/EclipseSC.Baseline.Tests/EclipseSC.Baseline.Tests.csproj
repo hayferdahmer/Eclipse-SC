@@ -11,4 +11,8 @@
     <PackageReference Include="MSTest.TestAdapter" />
     <PackageReference Include="MSTest.TestFramework" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\EclipseSC.Application\EclipseSC.Application.csproj"/>
+    <ProjectReference Include="..\..\src\EclipseSC.Domain\EclipseSC.Domain.csproj"/>
+  </ItemGroup>
 </Project>
