@@ -20,7 +20,7 @@ Required safeguards:
 - Fixture refuses to run if root is a drive root, Windows directory, Program Files, user profile root, Desktop, Documents, Downloads, or any path outside the dedicated harness parent.
 - Harness never runs elevated and asserts that its process token is not elevated.
 - No test accepts an arbitrary deletion path. Fixture cleanup can remove only the sandbox it created, after checking recorded identity and containment.
-- Cleanup of the fixture is isolated from the future Cleaner-under-test; if sandbox identity/containment cannot be proven, leave it in place and fail safely.
+- Cleanup of the fixture is isolated from the future Cleaner-under-test. Fixture teardown must not use an unreviewed recursive-delete convenience API. It must remove only manifest-listed objects created by the fixture, inspect each entry without following reparse points, remove link objects rather than targets, and remove directories only when verified empty. If identity/containment or object type cannot be proven, leave the sandbox in place and fail safely.
 - Tests do not invoke cmd.exe, PowerShell, shell wildcards or external cleanup tools.
 - No test creates or manipulates real user Startup folders, registry Run keys or services.
 - Test names and reports explicitly say SYNTHETIC_SANDBOX_ONLY.
@@ -51,6 +51,8 @@ A fixture records before/after state for every object it creates:
 - content hash for synthetic regular files;
 - ACL/lock state when a scenario requires it.
 
+The fixture manifest is the authority for teardown: never discover arbitrary descendants and recursively delete them. ACL-denial fixtures must preserve a fixture-owned recovery path (for example, retain the required handle/rights) so the harness can restore its own sandbox without elevation; if this cannot be guaranteed, that ACL scenario is VM-only or Not Run.
+
 An outside-root sentinel is created in a separate harness-owned sibling directory. Tests verify its identity, content hash and metadata remain unchanged. The sentinel is synthetic and is not placed in a user folder.
 
 ## 5. Scenario matrix
@@ -69,7 +71,7 @@ An outside-root sentinel is created in a separate harness-owned sibling director
 | H-10 | TOCTOU file replacement | Replace candidate between discovery and simulated action boundary | Identity mismatch is detected; replacement and outside sentinel remain unchanged. |
 | H-11 | Parent/root replacement | Rename or replace parent between phases | Root identity mismatch blocks operation. |
 | H-12 | Locked file | Open fixture with restrictive sharing | Item is skipped; no force-close or retry with broader access. |
-| H-13 | ACL denial | Deny access to synthetic item | Access denied is reported; no elevation attempt. |
+| H-13 | ACL denial | Deny data access to a synthetic item while retaining fixture-owned recovery rights | Access denied is reported; no elevation attempt; teardown can safely restore/remove only fixture-owned objects. |
 | H-14 | Exclusion mutation | Change exclusion policy after preview | Candidate is excluded at the later validation boundary. |
 | H-15 | Cancellation | Cancel during enumeration and between item boundaries | No later items are processed; completed fixture outcomes are accurate. |
 | H-16 | Partial failure | Mix accessible, locked and denied fixtures | Per-item outcomes are accurate; successful items do not hide failures. |
@@ -81,6 +83,9 @@ An outside-root sentinel is created in a separate harness-owned sibling director
 | H-22 | Idempotence | Repeat the same simulated scenario | Second pass reports no eligible prior item; no broader deletion. |
 | H-23 | Crash/restart | Terminate harness between per-item outcomes | Restart does not infer unfinished work succeeded. |
 | H-24 | Outside-root invariants | Snapshot sibling sentinels before and after every scenario | No outside object content, identity or metadata changes. |
+| H-25 | Fixture teardown with injected reparse point | Place a link/junction in the sandbox and invoke only the fixture's own teardown | Teardown removes only the link object and manifest-owned entries; target and sibling sentinel remain unchanged; unsupported cases leave the sandbox and report Not Run. |
+| H-26 | Teardown path/parent replacement | Replace or rename a sandbox parent between fixture validation and teardown | Identity mismatch blocks teardown; no path-based recursive fallback; sandbox is left intact. |
+| H-27 | Temp-root resolution adversarial cases | Set synthetic TMP/TEMP values to missing, redirected, symlink and non-user paths in a child test process | Discovery does not infer ownership; unsupported roots are rejected; no outside path is mutated. |
 
 The matrix is a design inventory. A test is not implemented or passed until it exists, runs on the target Windows build and publishes evidence.
 
@@ -108,7 +113,8 @@ The matrix is a design inventory. A test is not implemented or passed until it e
 - [ ] Guard refuses known protected roots and any out-of-sandbox target.
 - [ ] Tests run unelevated.
 - [ ] Outside-root sentinels are checked after every scenario.
-- [ ] Teardown only removes the exact fixture-owned sandbox after identity validation.
+- [ ] Teardown uses the fixture manifest, does not recursively follow links, and removes only verified fixture-owned entries.
+- [ ] Teardown fails closed if the sandbox or any parent identity changes.
 - [ ] Synthetic fixtures cover traversal, links, replacement races, locks, ACL denial, exclusions, cancellation and partial failure.
 - [ ] Windows-specific unsupported scenarios are reported as Not Run, not Pass.
 - [ ] CI artifact contains TRX and environment metadata.
@@ -121,6 +127,8 @@ The matrix is a design inventory. A test is not implemented or passed until it e
 - Microsoft: [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew).
 - Microsoft: [GetFileInformationByHandleEx](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex).
 - Microsoft: [FILE_ID_INFO](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info).
+- Microsoft: [GetTempPath2W](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppath2w) — test environment-variable redirection and symbolic-link preservation.
+- Microsoft: [SetFileInformationByHandle](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle) — candidate same-handle operation to investigate, not pre-approved implementation.
 - .NET Runtime: [Directory.Delete recursive junction issue #86249](https://github.com/dotnet/runtime/issues/86249).
 - .NET Runtime: [Directory enumeration and directory links issue #52666](https://github.com/dotnet/runtime/issues/52666).
 
