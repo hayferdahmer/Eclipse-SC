@@ -78,7 +78,7 @@ public sealed class DashboardViewModel : ObservableObject
         }
         catch (Exception exception)
         {
-            ErrorMessage = "Не удалось получить часть сведений о системе. Повторите попытку.";
+            ErrorMessage = "Не удалось получить сведения о системе. Повторите попытку.";
             Status = "Не удалось обновить данные";
             System.Diagnostics.Trace.TraceError(exception.ToString());
         }
