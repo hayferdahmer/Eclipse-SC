@@ -1,6 +1,6 @@
 # Eclipse SC — Subscription & Licensing Specification
 
-> Status: Proposed product specification, reviewed on 2026-12-20. This document defines a candidate commercial model and target architecture. It does not authorize implementation, payment collection, account services, overclocking, or a change to the 1.0.0 release scope. Commercial decisions marked **Decision required** must be approved before implementation.
+> Status: Product and commercial policy specification, updated 2026-12-21. LIC-01–LIC-05 and the loyalty/promotion rules below reflect explicit user decisions. Remaining technical, operational, and legal items are proposals or require separate approval. This document does not authorize implementation, payment collection, account services, overclocking, or a change to the 1.0.0 release scope.
 
 ## 1. Purpose and governing principles
 
@@ -147,34 +147,90 @@ This avoids surprise billing and reduces legal/payment complexity. Automatic ren
 
 ### 4.4 Trial
 
-Recommended trial policy:
+Approved policy:
 - One 30-day Privilege trial per verified account.
-- One device slot during the trial.
-- Trial begins when the user completes account verification and activates the first device, rather than merely opening a registration form. The UI must explain the start event.
-- No payment method required.
-- No automatic conversion or charge at trial end.
-- Trial cannot be transferred to another account. If the user's computer is replaced or reinstalled, the same account may use the standard device-transfer/recovery process; only one trial device slot may be active at a time.
-- Repeat-trial abuse may be investigated using proportionate server-side risk signals; do not use invasive fingerprinting or collect unrelated hardware data.
+- One active device slot during the trial.
+- Trial begins on the first device activation after account registration and email verification; registration alone does not start the clock.
+- No payment method is required.
+- No automatic conversion, renewal, or charge at trial end.
+- At expiry, the account returns to FREE unless the user independently purchases a paid plan.
 - Trial grants Privilege only, not Owner or Corporate.
+- A trial is available once per account. Device replacement/reinstallation must use the account's normal recovery process and must not grant a second trial.
+- Do not use invasive hardware fingerprinting to police trial eligibility.
 
-The user originally proposed granting the trial at registration. Starting it on first device activation is recommended so a person does not lose trial days before actually using the product. **Decision required:** approve this start rule or explicitly choose account-creation time.
+### 4.5 Trial-end offer
 
-### 4.5 Trial-end offer and discount conflict
+Approved special event:
+- The offer is shown to a user whose 30-day Privilege trial has expired.
+- The offer window is 14 calendar days from trial expiry. Show the exact expiry date/time and do not use artificial countdown pressure.
+- During the window, the user may purchase a 365-day subscription at:
+  - Privilege: 50% off the standard undiscounted 365-day reference price.
+  - Owner: 25% off the standard undiscounted 365-day reference price.
+- The offer is a standalone exception. It cannot be combined with the loyalty bonus balance, Streak, anniversary, or birthday offers.
+- The offer's stated percentage is the final promotional percentage against the undiscounted annual reference price; it replaces, rather than adds to, the ordinary 30% 365-day term discount.
+- After 14 days the offer expires. Ordinary plan purchases remain available.
+- Corporate is not included in this personal trial-conversion offer.
 
-The proposed public 365-day tariff already has a 30% discount against twelve monthly payments. Therefore, a post-trial offer of “30% off for one year” is mathematically identical to the ordinary 365-day price; it is not an additional exclusive discount.
+This is a distinct event triggered by trial expiry; it is not a generic new-device promotion.
 
-Recommended rule:
-- Present the annual 30%-discounted Privilege and Owner prices after the trial.
-- Do not stack another 30% on top.
-- Do not describe the offer as an additional or exclusive saving.
-- If a genuinely exclusive retention offer is desired, define a separate campaign price and reference price, its eligibility window, and whether it can combine with other promotions before implementation.
+### 4.6 Term discounts and loyalty programme
 
-Current post-trial prices under the existing tariff:
-- Privilege 365 days: 3,276 ₽ (instead of 4,680 ₽).
-- Owner 365 days: 9,996 ₽ (instead of 14,280 ₽).
-- Corporate is not a personal trial-conversion offer.
+#### Standard term discounts
 
-Recommended offer window: 14 calendar days after trial expiry, with a clear end date and no artificial countdown. **Decision required:** approve the 14-day window or choose another duration.
+The standard prepaid price ladder remains:
+- 30 days: list price (0% term discount).
+- 180 days: 10% term discount.
+- 365 days: 30% term discount.
+
+These discounts are retained and are part of the ordinary discount calculation. They do not automatically stack beyond the overall 40% discount ceiling described below.
+
+#### Cashback bonus balance
+
+A purchase or successful renewal earns non-cash promotional credit on the user's Eclipse SC bonus balance:
+- FREE status: 5% of the eligible amount paid.
+- Privilege status: 15%.
+- Owner status: 20%.
+
+The rate follows the user's plan/status for the transaction: a FREE user making their first paid purchase earns 5%; a Privilege renewal earns 15%; an Owner renewal earns 20%. Bonus credit:
+- Is promotional value only, not cash, stored value, or a payment instrument.
+- Cannot be withdrawn, transferred, sold, or used outside Eclipse SC.
+- Can be applied to a future eligible subscription purchase.
+- Must be recorded in an auditable ledger with separate credit/debit entries; do not silently overwrite a balance.
+- Is not applied to the exclusive post-trial offer.
+
+The exact eligible base for cashback (for example, treatment of tax, refunds, chargebacks, and bonus-funded portions) and bonus expiry policy must be defined before implementation. At minimum, refunded/charged-back purchases must not leave spendable cashback earned from the reversed payment.
+
+#### Streak
+
+- Each successful paid renewal increases the Streak discount for the *next* renewal by 2 percentage points.
+- Maximum Streak discount: 25%.
+- Streak is a percentage discount, separate from the bonus-credit balance.
+- Streak can combine with standard term discounts and eligible special events, subject to the 40% overall discount ceiling.
+- Streak cannot combine with the exclusive post-trial offer.
+
+The precise reset/continuity rule for interrupted subscriptions, failed payments, refunds, plan changes, and corporate seats remains to be specified before implementation. The user has approved the earning increment and cap, not those edge-case rules.
+
+#### Other special events
+
+The following events are currently in scope; do not add further campaigns without a separate product decision.
+
+| Event | Eligibility | Privilege | Owner | Bonus balance / Streak |
+|---|---|---:|---:|---|
+| One-year paid usage milestone | At least 365 cumulative days using Privilege and/or Owner | 15% | 10% | Compatible |
+| Birthday | Date of birth entered once at registration; cannot be changed; at least one month must pass after entry before eligibility | 15% | 10% | Compatible |
+| Five-year paid usage milestone | At least 1,825 cumulative days using Privilege and/or Owner | 35% | 20% | Compatible |
+
+Paid-usage milestones are cumulative time across Privilege and Owner, not necessarily continuous. FREE time does not count. A break in paid service does not erase previously accumulated eligible time.
+
+If birthday and one-year anniversary offers are available at the same time, the user may choose only one; they cannot be combined. More generally, only one event promotion may be selected for a single transaction unless a future rule explicitly says otherwise.
+
+#### Discount calculation and ceiling
+
+For ordinary eligible purchases, percentage discounts are additive percentage points against the undiscounted list price, not sequentially compounded. The term discount, Streak discount, and one compatible event discount are combined, then capped so the total effective reduction—including any bonus balance redeemed—does not exceed 40% of the undiscounted list price.
+
+The bonus balance is applied only to the remaining room under that 40% ceiling. Example: a 365-day purchase starts with a 30% term discount; a 10% Streak brings the percentage reduction to 40%, so no additional bonus balance can reduce the payable price further on that transaction.
+
+The post-trial offer is the only currently approved exception to this ceiling: its 50% Privilege / 25% Owner price is standalone and cannot be combined with bonus balance, Streak, or other event promotions.
 
 ## 5. Accounts, organizations, and entitlements
 
@@ -438,11 +494,11 @@ Launch gates:
 
 | ID | Decision | Recommended default |
 |---|---|---|
-| LIC-01 | FREE sign-in requirement | No sign-in for local FREE; account only for trial/purchase |
-| LIC-02 | Trial start | First device activation after verified registration |
-| LIC-03 | Trial payment method | No card required; no automatic charge |
-| LIC-04 | Trial offer window | 14 days after expiry |
-| LIC-05 | Annual promo stacking | No stacking; the 30% annual price is the displayed offer |
+| LIC-01 | FREE sign-in requirement | **Approved:** no sign-in for local FREE; account only for trial/purchase |
+| LIC-02 | Trial start | **Approved:** first device activation after verified registration and email confirmation |
+| LIC-03 | Trial payment method | **Approved:** no payment method; no automatic charge; return to FREE at expiry |
+| LIC-04 | Trial offer | **Approved:** 14 days after expiry; 365-day Privilege −50% / Owner −25%; standalone, no stacking |
+| LIC-05 | Term discounts and loyalty stacking | **Approved:** 180d −10%, 365d −30%; compatible discounts/bonus within 40% total cap; trial offer is exclusive |
 | LIC-06 | Billing model | Prepaid fixed term; manual renewal |
 | LIC-07 | Device transfer | One self-service transfer per rolling 30 days; support exception |
 | LIC-08 | Offline grace | Maximum 72 hours after last online validation |
@@ -451,4 +507,4 @@ Launch gates:
 | LIC-11 | Regional price list | RUB as initial hypothesis; separate EUR/other markets after tax/payment review |
 | LIC-12 | Final prices | Validate with customer research and product economics before launch |
 
-No item in this table is approved merely by appearing here. Record user approval and update this specification before implementation.
+LIC-01–LIC-05 above have been explicitly approved by the user. LIC-06–LIC-12 remain recommendations requiring approval. The cashback and Streak percentages, caps, event types, eligibility and compatibility rules in §4.6 reflect approved product policy; unresolved edge cases are explicitly marked. No policy approval in this document authorizes implementation or changes the 1.0.0 scope.
