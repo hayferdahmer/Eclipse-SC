@@ -141,6 +141,9 @@ The following are not current build failures; they are release-hardening gaps fo
 | No UI or product tests | The two tests assert target framework and runtime major version only | Add feature tests alongside each slice: view-model/application tests, Windows integration tests, UI/E2E and rollback tests. |
 | No installer/update validation | No packaging or installer project/workflow exists | Select distribution mechanism and verify install, first launch, upgrade, uninstall and user-data retention on a clean machine. |
 | No signing/provenance pipeline | No configured signing step, checksum generation or release provenance artifact | Establish certificate custody, timestamping, signature verification, SHA-256, SBOM and release provenance before public distribution. |
+| License is undecided | Root README explicitly says no license has been selected | Decide distribution/license terms and include required third-party notices before public binary/source distribution. |
+| App identity and manifest are not release-defined | Desktop project has no explicit publish RID/version metadata or declared application-manifest policy | Define product/file versioning, app identity, execution level (unelevated), DPI awareness and Windows compatibility manifest; verify generated output. |
+| Product acceptance details remain incomplete | Scope names feature areas but does not yet define all metric semantics, exact Startup source/type allowlist, language/localization behavior or diagnostic retention | Write feature-level acceptance criteria before implementation; do not infer unspecified behavior in code. |
 | Branch protection is unverified | Earlier branch-protection API read returned 403 | Configure required checks in GitHub settings and verify them from repository settings; do not infer enforcement from a green run. |
 
 ### Build configuration observations
@@ -150,6 +153,7 @@ The following are not current build failures; they are release-hardening gaps fo
 - Central package management currently pins only MSTest and Microsoft.NET.Test.Sdk. No product/runtime packages have been added, which is appropriate for the skeleton; do not add DI, logging, SQLite or broker dependencies until a feature slice requires them.
 - `TreatWarningsAsErrors`, nullable reference types and deterministic build are good baseline choices. They need a stable SDK/analyzer policy so future SDK roll-forward does not silently change the warning baseline.
 - GitHub Actions use major-version action tags. For a public production release pipeline, review action pinning/update automation and least-privilege permissions as a supply-chain hardening task.
+- The current WPF shell has no explicit composition root, global exception boundary, application manifest policy or UI automation coverage. These are shell implementation requirements, not defects in the intentionally minimal skeleton.
 
 These findings are planning requirements, not evidence that the current baseline CI failed. Do not combine them into one broad infrastructure rewrite; address them in small changes with their own verification.
 
