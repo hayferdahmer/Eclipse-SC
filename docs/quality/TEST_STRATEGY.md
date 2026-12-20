@@ -2,7 +2,7 @@
 
 ## Current baseline
 
-The initial CI runs on a GitHub-hosted Windows runner and verifies restore, formatting, Release build and the baseline MSTest suite. The first two baseline tests confirm that the test assembly targets .NET 10 and executes on the .NET 10 runtime. They do not claim that product features are tested or implemented.
+The initial CI runs on a GitHub-hosted Windows runner and verifies restore, formatting, Release build and the MSTest suite. Baseline tests confirm the .NET 10 target/runtime; SystemOverview tests exercise use-case delegation, cancellation, and domain memory/disk calculations with deterministic in-memory data. These tests do not replace Windows adapter or Windows 11 client verification.
 
 The hosted runner is a build gate, not a substitute for final Windows 11 client verification. Release candidates must also be exercised on the explicitly supported Windows 11 environment.
 
