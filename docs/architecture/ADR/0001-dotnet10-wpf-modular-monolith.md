@@ -1,12 +1,12 @@
 # ADR-0001: .NET 10 + WPF modular monolith
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 
 ## Context
 Eclipse SC — Windows desktop utility with native OS integration, dashboard and long-lived local codebase. 1.0.0 needs maintainable boundaries without premature distributed architecture.
 
-## Decision proposal
+## Decision
 C# / .NET 10 LTS and WPF + MVVM. Projects: Domain, Application, Windows Infrastructure, Persistence, Contracts, Desktop, and minimal privileged broker boundary. Feature-oriented folders live inside projects. WebView2 is not required in 1.0.0; add only if a concrete requirement justifies it.
 
 ## Alternatives
