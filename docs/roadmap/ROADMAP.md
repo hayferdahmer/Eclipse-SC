@@ -1,27 +1,23 @@
 # Eclipse SC roadmap
 
-> Status: 2026-12-20. В репозитории пока только документационный фундамент; функциональность приложения не реализована.
+> Status: 2026-12-20. Engineering reference library merged. Initial solution and Windows CI are under review. No maintenance features have been implemented.
 
 ## Phase 0 — Product, architecture and research foundation
-Status: In progress — architecture foundation accepted; engineering reference library is under review
-- [x] Название и репозиторий подтверждены.
-- [x] main проверен; baseline зафиксирован.
-- [x] Product vision и scope 1.0.0.
-- [x] Архитектура, безопасность и repo structure.
-- [x] ADR-0001, ADR-0002 и ADR-0003 приняты.
-- [x] Git workflow, документационная и тестовая политика.
-- [x] Дизайн-система и политика лицензирования сторонних ассетов.
-- [x] Первичная инженерная библиотека: Microsoft Learn, .NET/WPF, Windows file-system APIs, Startup, diagnostics, testing, Windows Internals, runtime issues и community discussions.
-- [x] Политика оценки источников и research-to-implementation workflow.
-- [ ] Review/merge engineering reference library PR.
-- [ ] CI и branch protection.
-- [ ] Solution/project skeleton.
-- [ ] Coding/analyzer/package baseline.
+Status: In progress
+- [x] Product vision and 1.0.0 scope.
+- [x] Architecture, security model and repository structure.
+- [x] ADR-0001, ADR-0002 and ADR-0003 accepted.
+- [x] Git workflow, documentation and test strategy.
+- [x] Design system and third-party asset policy.
+- [x] Engineering reference library and research policy merged in PR #1.
+- [ ] Initial solution skeleton and Windows CI verified.
+- [ ] CI required checks and main branch protection.
+- [ ] Dependency baseline and code analyzers review.
 
 ## Phase 1 — 1.0.0 shell
-- [ ] WPF shell, MVVM, navigation, theme.
-- [ ] DI, logging, error boundaries.
-- [ ] Settings storage, SQLite migrations.
+- [ ] WPF shell, MVVM, navigation and approved design system.
+- [ ] Dependency injection, logging and exception boundaries.
+- [ ] Settings storage and SQLite migrations.
 - [ ] CI build and unit test baseline.
 
 ## Phase 2 — System overview
@@ -29,8 +25,10 @@ Status: In progress — architecture foundation accepted; engineering reference 
 - [ ] CPU/RAM/disk metrics.
 - [ ] Dashboard and unsupported-data states.
 
-## Phase 3 — Safe Cleaner
-- [ ] Feature specification and category allowlist.
+## Phase 3 — Safe Cleaner — blocked pending safety design
+- [ ] Define and approve exact cleanup categories and per-category ownership.
+- [ ] Threat model and abuse-case analysis.
+- [ ] Isolated Windows filesystem test harness and adversarial fixtures.
 - [ ] Read-only scan engine.
 - [ ] Preview/selection.
 - [ ] Safe execution with repeated validation.
@@ -44,7 +42,7 @@ Status: In progress — architecture foundation accepted; engineering reference 
 - [ ] System/security entry exclusions.
 
 ## Phase 5 — Release hardening
-- [ ] Settings, diagnostic export, accessibility.
+- [ ] Settings, diagnostic export and accessibility.
 - [ ] Installer, uninstall and upgrade tests.
 - [ ] Code signing and release pipeline.
 - [ ] Full 1.0.0 verification report and release tag.
@@ -52,5 +50,5 @@ Status: In progress — architecture foundation accepted; engineering reference 
 ## Later — RASKOL Ultimate
 Gaming profiles, advanced sensor support and explainable performance recommendations are future work, not 1.0.0.
 
-## Next task
-Review and merge the engineering reference library PR. Then establish Windows CI and the solution skeleton. Do not implement deletion logic before category spec, threat review and isolated test harness exist.
+## Scope guard
+No Cleaner implementation until cleanup categories, threat model and isolated Windows test harness are reviewed and approved. Do not add a Privileged Broker, SQLite dependency, logging framework, installer or other package merely because the architecture anticipates it; require a feature need and reviewed decision first.

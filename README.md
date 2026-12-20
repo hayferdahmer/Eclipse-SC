@@ -2,7 +2,7 @@
 
 **Eclipse System Care** — Windows-приложение для безопасного обслуживания, очистки, диагностики и последующей оптимизации компьютера.
 
-Текущий этап: проектирование и подготовка фундамента 1.0.0. Документация в репозитории — источник истины.
+Текущий этап: начальный solution skeleton и Windows CI. Функции обслуживания пока не реализованы. Документация в репозитории — источник истины.
 
 ## Принципы
 - Safety first: scan и preview до удаления.
@@ -13,7 +13,19 @@
 - Verified functionality: функция готова только после реализации, тестов и актуализации документации.
 
 ## Технологии
-C# / .NET 10 LTS, WPF + MVVM, modular monolith, SQLite, Windows APIs, GitHub Actions.
+C# / .NET 10 LTS, WPF + MVVM, modular monolith, SQLite (будет добавлена вместе с persistence feature), Windows APIs, GitHub Actions.
+
+## Сборка
+
+Требуется .NET 10 SDK и Windows для сборки WPF-проекта.
+
+```powershell
+dotnet restore EclipseSC.sln
+dotnet build EclipseSC.sln --configuration Release --no-restore
+dotnet test EclipseSC.sln --configuration Release --no-build --no-restore
+```
+
+GitHub Actions выполняет restore, format verification, Release build и baseline tests на Windows runner. Успешная сборка на hosted runner не заменяет финальную проверку на поддерживаемой Windows 11 клиентской системе.
 
 ## Документация
 - [Видение продукта](docs/product/PRODUCT_VISION.md)

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>EclipseSC.Infrastructure.Windows</RootNamespace>
+    <AssemblyName>EclipseSC.Infrastructure.Windows</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EclipseSC.Application\EclipseSC.Application.csproj" />
+    <ProjectReference Include="..\EclipseSC.Contracts\EclipseSC.Contracts.csproj" />
+  </ItemGroup>
+</Project>
