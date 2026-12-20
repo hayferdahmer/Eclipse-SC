@@ -3,7 +3,7 @@
 Эта папка — нормативная документация проекта. Если код и документ расходятся, это дефект: фактическое поведение выясняется, код и документ синхронизируются в одном изменении.
 
 - product/ — назначение, сценарии, требования и границы релизов. Каталог кандидатов очистки: [CLEANUP_CATEGORY_CATALOG.md](product/CLEANUP_CATEGORY_CATALOG.md).
-- Коммерческая модель: [спецификация подписок и лицензирования](product/SUBSCRIPTION_AND_LICENSING_SPECIFICATION.md).
+- Коммерческая модель и программа лояльности: [спецификация подписок и лицензирования](product/SUBSCRIPTION_AND_LICENSING_SPECIFICATION.md).
 - architecture/ — архитектура, границы модулей, потоки данных и ADR.
 - security/ — модели угроз и security review. Cleaner: [CLEANER_THREAT_MODEL.md](security/CLEANER_THREAT_MODEL.md).
 - development/ — Git, стандарты кода и правила документации.
