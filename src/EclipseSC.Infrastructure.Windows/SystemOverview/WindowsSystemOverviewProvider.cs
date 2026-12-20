@@ -86,7 +86,7 @@ public sealed class WindowsSystemOverviewProvider : ISystemOverviewProvider
 
             try
             {
-                if (!drive.IsReady || drive.DriveType != DriveType.Fixed)
+                if (drive.DriveType != DriveType.Fixed || !drive.IsReady)
                 {
                     continue;
                 }
