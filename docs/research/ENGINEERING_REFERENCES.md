@@ -38,7 +38,7 @@ A forum answer, AI-generated explanation, benchmark screenshot or marketing clai
 | [Reparse Point Operations](https://learn.microsoft.com/en-us/windows/win32/fileio/reparse-point-operations) | Documents FILE_ATTRIBUTE_REPARSE_POINT, CreateFile and FILE_FLAG_OPEN_REPARSE_POINT. |
 | [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) | Primary Win32 contract for opening file and directory handles and controlling reparse-point handling. |
 | [Symbolic-link programming considerations](https://learn.microsoft.com/en-us/windows/win32/fileio/symbolic-link-programming-considerations) | Documents symbolic-link edge cases, including dangling links and reparse-point behavior. |
-| [.NET Directory.Delete junction issue #86249](https://github.com/dotnet/runtime/issues/86249) | Runtime issue illustrating why recursive deletion behavior must be tested on the exact runtime and filesystem shape. |
+| [.NET Directory.Delete junction issue #86249](https://github.com/dotnet/runtime/issues/86249) | A confirmed Windows junction bug in recursive deletion. The issue was later closed with a fix targeted at .NET 11; do not assume that fix is present in .NET 10. Verify the exact runtime patch and keep a regression test. |
 | [.NET recursive enumeration and directory links issue #52666](https://github.com/dotnet/runtime/issues/52666) | Discussion of link traversal, cycles and enumeration safety. |
 | [Stack Overflow: symbolic links and junctions in a directory tree](https://stackoverflow.com/questions/20594498/how-to-handle-symbolic-links-and-junction-while-deleting-or-coping-a-folder-tree) | Practical edge-case discussion. Use as a test-case lead; validate with Win32 documentation. |
 | [Stack Overflow: identifying symbolic links in .NET](https://stackoverflow.com/questions/1485155/check-if-a-file-is-real-or-a-symbolic-link) | Discussion of FileAttributes.ReparsePoint and FileSystemInfo.LinkTarget; verify current API semantics before use. |
@@ -92,7 +92,7 @@ Runtime issue pages are regression-test leads: a managed convenience API is not 
 ## 7. Books and deeper study
 
 - **Windows Internals, 7th Edition, Part 1** — Pavel Yosifovich, Alex Ionescu, Mark Russinovich, David Solomon. Processes, threads, memory, I/O and security fundamentals. [Microsoft Learn book overview](https://learn.microsoft.com/en-us/sysinternals/resources/windows-internals) · [Microsoft Press](https://www.microsoftpressstore.com/store/windows-internals-part-1-system-architecture-processes-9780133986488)
-- **Windows Internals, 7th Edition, Part 2** — Andrea Allievi, Alex Ionescu, Mark Russinovich, David Solomon. Startup/shutdown, registry, management, diagnostics, ETW, cache manager and filesystems. [Microsoft Press](https://www.microsoftpressstore.com/store/windows-internals-part-2-9780135462409)
+- **Windows Internals, 7th Edition, Part 2** — Andrea Allievi, Mark E. Russinovich, Alex Ionescu, David A. Solomon. Startup/shutdown, registry, management, diagnostics, ETW, cache manager and filesystems. [Microsoft Press](https://www.microsoftpressstore.com/store/windows-internals-part-2-9780135462409). The edition primarily covers Windows 10/Server generations through 2021, so it is conceptual background rather than a Windows 11 API contract.
 
 These books are conceptual references, not current API contracts. Their primary OS coverage predates current Windows 11 builds. For implementation, verify every API and behavior against current Microsoft Learn and a reproducible test on the supported Windows build.
 
@@ -102,10 +102,10 @@ These sources are deliberately classified as **secondary**:
 
 - [Stack Overflow — symbolic link detection in .NET](https://stackoverflow.com/questions/1485155/check-if-a-file-is-real-or-a-symbolic-link): practical .NET API discussion. Verify against current .NET API documentation.
 - [Stack Overflow — safe directory-tree deletion with links/junctions](https://stackoverflow.com/questions/20594498/how-to-handle-symbolic-links-and-junction-while-deleting-or-coping-a-folder-tree): use to expand the cleaner's adversarial test matrix, not as code to copy.
-- [dotnet/runtime issue #86249](https://github.com/dotnet/runtime/issues/86249): concrete recursive deletion/junction behavior report.
+- [dotnet/runtime issue #86249](https://github.com/dotnet/runtime/issues/86249): confirmed recursive deletion/junction bug; closed with a fix targeted at .NET 11. Check whether a fix is available in the exact runtime servicing line before relying on it.
 - [dotnet/runtime issue #52666](https://github.com/dotnet/runtime/issues/52666): traversal and reparse-point cycle discussion.
 - [Reddit r/dotnet — WPF architecture discussion](https://www.reddit.com/r/dotnet/comments/1g0e6h3/substitute_of_clean_architecture_in_wpf_c/): practitioner opinions about MVVM and layering. Anecdotal, not architecture authority.
-- [Reddit r/dotnet — local-first .NET 10/WPF utility discussion](https://www.reddit.com/r/dotnet/comments/1tmgp3l/i_built_a_localfirst_windows_utility_in_net_10/): product/implementation comparison lead; validate every claimed feature independently.
+- [Reddit r/dotnet — local-first .NET 10/WPF utility discussion](https://www.reddit.com/r/dotnet/comments/1tmgp3l/i_built_a_localfirst_windows_utility_in_net_10/): a practitioner case study with a linked public repository. Treat feature and safety claims as unverified until source review and independent testing; do not copy implementation blindly.
 
 Community pages can change, disappear or contain incorrect answers. Record the date accessed and the specific claim used in a feature engineering note. Never cite a discussion as proof that an API is safe.
 
