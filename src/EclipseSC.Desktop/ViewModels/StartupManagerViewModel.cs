@@ -106,7 +106,11 @@ public sealed class StartupEntryViewModel(StartupEntry entry)
     public string Name { get; } = entry.Name;
     public string Command { get; } = entry.Command;
     public string Scope { get; } = entry.Scope == StartupEntryScope.CurrentUser ? "Текущий пользователь" : "Все пользователи";
-    public string State { get; } = entry.State == StartupEntryState.Unknown ? "Не определено" : "Неизвестно";
+    public string State { get; } = entry.State switch
+    {
+        StartupEntryState.Unknown => "Не определено",
+        _ => "Неизвестно"
+    };
     public string RegistryView { get; } = entry.RegistryView switch
     {
         StartupRegistryView.Registry32 => "32-bit",
