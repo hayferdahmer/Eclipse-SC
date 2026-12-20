@@ -33,6 +33,8 @@ Status: In progress
 - [x] Draft cleanup category catalog with candidate set and explicit 1.0.0 exclusions; [catalog](../product/CLEANUP_CATEGORY_CATALOG.md).
 - [x] Draft Cleaner threat model; [threat model](../security/CLEANER_THREAT_MODEL.md).
 - [x] Draft isolated Windows harness specification; [harness specification](../quality/CLEANER_WINDOWS_HARNESS_SPEC.md).
+- [x] First technical design review completed; [review findings and blockers](../quality/CLEANER_DESIGN_REVIEW.md).
+- [ ] Resolve design-review blockers: temp-root trust policy, semantic file-use limits, same-handle mutation and fixture teardown safety.
 - [ ] Review and approve exact cleanup categories and per-category ownership.
 - [ ] Review and approve threat model and residual risks.
 - [ ] Implement the isolated test harness only after the design is approved.
@@ -44,7 +46,7 @@ Status: In progress
 - [ ] Partial-failure reporting and history.
 - [ ] Security/regression matrix.
 
-**Current gate:** the three design artifacts are drafts. No test project, fixture code, Cleaner production code or destructive filesystem operation has been added. Do not begin Cleaner implementation until the category catalog, threat model and isolated harness are reviewed and explicitly approved.
+**Current gate:** the three design artifacts remain drafts. CAND-01 is Deferred pending proof of a safe root and defensible ownership/liveness policy. The first review identified unresolved TOCTOU and harness-teardown requirements. No test project, fixture code, Cleaner production code or destructive filesystem operation has been added. Do not begin harness code or Cleaner implementation until the category catalog, threat model and harness are reviewed and explicitly approved.
 
 ## Phase 4 — Startup Manager
 
