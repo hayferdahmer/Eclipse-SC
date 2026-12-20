@@ -8,7 +8,7 @@ namespace EclipseSC.Baseline.Tests.SystemOverview;
 public sealed class GetSystemOverviewTests
 {
     [TestMethod]
-    public async Task ExecuteAsync_ReturnsSnapshotFromProvider()
+    public async Task ExecuteAsyncReturnsSnapshotFromProvider()
     {
         var expected = new SystemOverviewSnapshot(
             new OperatingSystemInfo("Windows 11", "10.0.26100", "X64"),
@@ -26,14 +26,14 @@ public sealed class GetSystemOverviewTests
     }
 
     [TestMethod]
-    public async Task ExecuteAsync_ThrowsWhenCancellationWasRequested()
+    public async Task ExecuteAsyncThrowsWhenCancellationWasRequested()
     {
         var provider = new FakeSystemOverviewProvider(CreateSnapshot());
         var useCase = new GetSystemOverview(provider);
         using var cancellation = new CancellationTokenSource();
         await cancellation.CancelAsync();
 
-        await Assert.ThrowsExceptionAsync<OperationCanceledException>(
+        await Assert.ThrowsAsync<OperationCanceledException>(
             () => useCase.ExecuteAsync(cancellation.Token));
 
         Assert.AreEqual(0, provider.CallCount);

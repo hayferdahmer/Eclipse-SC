@@ -76,7 +76,7 @@ public sealed class WindowsSystemOverviewProvider : ISystemOverviewProvider
         return new MemoryInfo(status.TotalPhysical, status.AvailablePhysical);
     }
 
-    private static IReadOnlyList<DriveInfoSnapshot> ReadDrives(CancellationToken cancellationToken)
+    private static List<DriveInfoSnapshot> ReadDrives(CancellationToken cancellationToken)
     {
         var result = new List<DriveInfoSnapshot>();
 

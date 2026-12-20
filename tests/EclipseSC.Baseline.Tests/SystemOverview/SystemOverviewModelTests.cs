@@ -7,7 +7,7 @@ namespace EclipseSC.Baseline.Tests.SystemOverview;
 public sealed class SystemOverviewModelTests
 {
     [TestMethod]
-    public void MemoryInfo_CalculatesUsedBytesAndPercentage()
+    public void MemoryInfoCalculatesUsedBytesAndPercentage()
     {
         var memory = new MemoryInfo(16_000, 4_000);
 
@@ -16,7 +16,7 @@ public sealed class SystemOverviewModelTests
     }
 
     [TestMethod]
-    public void MemoryInfo_ZeroTotalProducesZeroPercentage()
+    public void MemoryInfoZeroTotalProducesZeroPercentage()
     {
         var memory = new MemoryInfo(0, 0);
 
@@ -24,7 +24,7 @@ public sealed class SystemOverviewModelTests
     }
 
     [TestMethod]
-    public void DriveInfoSnapshot_ClampsInconsistentAvailableSpace()
+    public void DriveInfoSnapshotClampsInconsistentAvailableSpace()
     {
         var drive = new DriveInfoSnapshot("X:\\", "NTFS", 100, 150);
 
