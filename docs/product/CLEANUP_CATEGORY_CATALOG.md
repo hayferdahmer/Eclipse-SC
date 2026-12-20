@@ -24,25 +24,21 @@ If any requirement is unclear, the category remains Deferred or Rejected. A fold
 
 | ID | Candidate | Proposed scope | Current status | Main concern |
 |---|---|---|---|---|
-| CAND-01 | Current user's temporary directory | Individual regular files under the current user's resolved temporary directory; nested folders require separate approval. | Candidate; not approved | Applications may still own or use files; path can be redirected or replaced. |
+| CAND-01 | Current user's temporary directory | No deletion scope defined. Investigation only; exact root must be proven to be a supported per-user local directory. | **Deferred — not eligible for approval yet** | `TMP`/`TEMP` redirection, symbolic links, ACL/ownership ambiguity, concurrent use and TOCTOU. |
 | CAND-02 | Eclipse SC-owned transient workspace | Only files created by Eclipse SC in a dedicated, versioned, app-owned cache/temp subdirectory with a documented manifest and lifecycle. | Candidate; not approved | Ownership must be provable; no shared parent or guessed filename patterns. |
 | CAND-03 | Third-party application temporary data | No third-party app locations in 1.0.0. | Rejected for 1.0.0 | No universal ownership/liveness contract; broad app-data cleanup risks settings, state, sessions and caches. |
 
 ### CAND-01 — current user's temporary directory
 
-**Discovery:** resolve the current process/user temporary directory at runtime using the documented .NET/Windows mechanism selected by a later API decision. Do not construct a default path or assume a drive letter. Record the resolved root and volume identity for the scan session.
+**Discovery — unresolved:** `Path.GetTempPath()` on Windows uses `GetTempPath2` where available, otherwise `GetTempPath`. The Win32 resolution can select `TMP`, `TEMP`, `USERPROFILE`, or the Windows directory; it preserves symbolic links and does not verify existence or access rights. Therefore the returned string is only a discovery hint, not proof of a private, per-user, local Temp root. The implementation decision must specify exact API/runtime behavior, root policy, ACL/owner checks, volume type and reparse-point checks. If any condition is ambiguous, reject the root. Do not create a default path assumption or silently substitute another directory. Record root and volume identity only after validation.
 
-**Proposed eligibility for investigation (not an approved deletion rule):**
-- Candidate is a regular file directly under the resolved root. Nested directories are excluded until separately reviewed.
-- Last-write age is at least seven full days at scan time. This is only an initial conservative threshold for testing, not proof of disposability. Microsoft Disk Cleanup documentation describes temporary files not modified within the last week as safe candidates; that statement does not guarantee arbitrary application temp files are unused.
-- Item is not open/in-use under the final, tested liveness policy.
-- Item and path components remain within the verified root and expected volume.
-- Item is not a reparse point, cloud placeholder, device, alternate stream, or unsupported special object.
-- No configured exclusion matches the item.
+**No deletion eligibility is currently proposed.** The seven-day threshold in Microsoft's Disk Cleanup description is specific to the Windows Disk Cleanup Temporary Files category; it is not a general guarantee that arbitrary files in a process-resolved temp path are disposable. It may be retained as a research comparison, but must not become an Eclipse SC deletion rule without independent ownership/retention evidence.
 
-**Mandatory skips:** directories; recent files; locked or inaccessible files; changed identity; path/root/volume mismatch; reparse points of every tag; files with ambiguous ownership; and anything whose safety cannot be established.
+A lock/share-mode probe can identify some conflicting open handles, but absence of a sharing violation does not prove that an application has no logical dependency on a file or will not reopen it. The category needs a conservative, tested operational policy and explicit residual-risk acceptance; if this cannot be established, CAND-01 remains Deferred.
 
-**Open questions before approval:** precise API and semantics for resolving the temp directory; reliable liveness handling; handling of files created by elevated processes or other users; whether redirected/network temp roots are rejected; age calculation and clock changes.
+**Mandatory skips for any future prototype:** directories and nested trees; recent files; access-denied or sharing-violation files; changed identity; path/root/volume mismatch; every reparse point; cloud/offline placeholders; unsupported attributes/streams; and all files with ambiguous ownership. Do not label a file “not in use” merely because an open attempt succeeded.
+
+**Open questions before approval:** exact root-resolution API and runtime support; accepted canonical root and ACL/owner policy; whether environment-variable redirection is always rejected; how to treat symbolic links in any path component; how to classify file systems/volumes; liveness semantics and limits; how to keep the validated object bound through the mutation; age/clock semantics; and files created by elevated processes or other users.
 
 ### CAND-02 — Eclipse SC-owned transient workspace
 
@@ -74,10 +70,10 @@ Do not create a cache directory or storage dependency solely to make this catego
 ## 4. Path and identity requirements
 
 - Known Folder paths must be obtained through the platform's supported Known Folder mechanism; default path strings are not authoritative because Known Folders can be redirected, including to network locations.
-- A path string is not an object identity. Future implementation must define handle-based identity checks and root/volume containment.
-- Reparse points must be detected and treated as terminal skip objects. Do not traverse or recursively delete through them.
+- A path string is not an object identity. Future implementation must define handle-based identity checks, root/volume containment and how the validated handle remains bound to the exact object through the mutation.
+- Reparse points must be detected without following them and treated as terminal skip objects. Do not traverse or recursively delete through them.
 - Scan is read-only. Preview is advisory and does not authorize later deletion by itself.
-- Immediately before any future mutation, revalidate root, volume, file identity, attributes, exclusions, age and eligibility. Any mismatch means skip.
+- Reopening a path, comparing its File ID, closing the handle and then deleting by path leaves a race window. The design must evaluate a handle-based disposition operation (for example `SetFileInformationByHandle`) on the same validated handle, with required access and reparse semantics, and prove support on the target filesystem. If safe same-handle mutation cannot be demonstrated, do not delete that item.
 - Unknown attributes, tags, errors or filesystem behavior mean skip and report.
 - No command shell, wildcard deletion or external cleaner process.
 
@@ -99,6 +95,10 @@ Before approval, attach official API/Windows references and date checked; root-r
 - Microsoft: [Reparse Point Operations](https://learn.microsoft.com/en-us/windows/win32/fileio/reparse-point-operations).
 - Microsoft: [GetFileInformationByHandleEx](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex).
 - Microsoft: [FILE_ID_INFO](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info).
+- Microsoft: [GetTempPath2W](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppath2w) — environment-variable resolution, preserved symbolic links, and no existence/access validation.
+- .NET: [Path.GetTempPath](https://learn.microsoft.com/en-us/dotnet/api/system.io.path.gettemppath) — uses GetTempPath2 where available and GetTempPath otherwise.
+- Microsoft: [SetFileInformationByHandle](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle) — handle-based file information changes; exact disposition behavior must be validated before selection.
+- Microsoft: [CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) — sharing modes and FILE_FLAG_OPEN_REPARSE_POINT semantics.
 - .NET Runtime: [Issue #86249](https://github.com/dotnet/runtime/issues/86249) and [Issue #52666](https://github.com/dotnet/runtime/issues/52666).
 
 A link in this document is supporting research, not a claim that the category or implementation has been approved.
