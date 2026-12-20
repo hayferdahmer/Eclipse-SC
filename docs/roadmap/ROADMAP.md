@@ -28,7 +28,7 @@ Status: In progress
 
 ## Phase 2 — System overview
 
-- [ ] Initial read-only OS identity and processor identity/count retrieval (PR #5; CI verification pending).
+- [ ] Initial read-only OS identity and processor identity/count retrieval (PR #5; CI PASS, Windows 11 client verification pending).
 - [ ] Initial sampled CPU utilization, physical memory and fixed local drive metrics via Windows adapter (PR #5; CI verification pending).
 - [ ] Initial Dashboard with loading, success, provider-error and empty-drive states (PR #5; CI PASS, Windows 11 client verification pending).
 
