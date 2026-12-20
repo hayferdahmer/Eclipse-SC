@@ -2,7 +2,7 @@
 
 Version policy and planned release milestones: [VERSIONING_AND_RELEASE_ROADMAP.md](VERSIONING_AND_RELEASE_ROADMAP.md). Later milestones are candidates, not commitments; 1.0.0 is the only currently defined release scope.
 
-> Status: 2026-12-20. PR #3 and PR #4 documentation merged. WPF Shell + Dashboard implementation is in PR #5; initial CI found formatting failures and the corrected run is pending. No maintenance or mutation feature is verified yet.
+> Status: 2026-12-21. PR #1–#4 and PR #6 are merged. PR #5 WPF Shell + Dashboard CI passed on head `15c99c21edffb264ba4881dc4ef74e5e8908345a` (run #35); clean Windows 11 x64 client verification remains pending. No Startup Manager or file-mutation feature is verified yet.
 
 ## Phase 0 — Product, architecture and research foundation
 
@@ -21,8 +21,8 @@ Status: In progress
 
 ## Phase 1 — 1.0.0 shell
 
-- [ ] Initial WPF shell, MVVM dashboard state, refresh command and centralized dark design tokens (PR #5; CI and UI verification pending).
-- [ ] Explicit Desktop composition root and global UI/task exception boundaries for the initial shell (PR #5; CI verification pending); structured logging/DI framework selection remains pending.
+- [ ] Initial WPF shell, MVVM dashboard state, refresh command and centralized dark design tokens (PR #5; CI PASS, Windows 11 client UI verification pending).
+- [ ] Explicit Desktop composition root and global UI/task exception boundaries for the initial shell (PR #5; CI PASS, Windows 11 client verification pending); structured logging/DI framework selection remains pending.
 - [ ] Settings storage and SQLite migrations, only after persistence requirements are approved.
 - [x] CI build and baseline tests.
 
@@ -30,7 +30,7 @@ Status: In progress
 
 - [ ] Initial read-only OS identity and processor identity/count retrieval (PR #5; CI verification pending).
 - [ ] Initial sampled CPU utilization, physical memory and fixed local drive metrics via Windows adapter (PR #5; CI verification pending).
-- [ ] Initial Dashboard with loading, success, provider-error and empty-drive states (PR #5; CI and Windows 11 client verification pending).
+- [ ] Initial Dashboard with loading, success, provider-error and empty-drive states (PR #5; CI PASS, Windows 11 client verification pending).
 
 ## Phase 3 — Startup Manager
 
