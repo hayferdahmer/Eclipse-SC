@@ -18,7 +18,8 @@
 - Design tokens: color, typography, spacing, sizing, radius, elevation, motion.
 - Shell: sidebar/navigation, title bar, page header, content region, status/footer.
 - Components: buttons, cards, status indicators, progress, charts, tables, dialogs, tooltips, empty/loading/error states.
-- Feature patterns: dashboard cards, scan progress, cleanup review list, confirmation dialog, operation result, startup entry list, history.
+- 1.0.0 feature patterns: dashboard cards, system status, startup entry list, operation result, history and settings.
+- Cleaner scan progress, cleanup review list and destructive confirmation patterns are future-only; they must not be presented as implemented or included in 1.0.0.
 - Iconography: один согласованный набор; не смешивать случайные стили.
 - Assets: только зарегистрированные файлы с подтверждёнными правами использования.
 

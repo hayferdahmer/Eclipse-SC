@@ -1,34 +1,43 @@
 # System architecture
 
 ## Стиль
+
 Windows desktop modular monolith с Clean Architecture-подобными зависимостями и feature-oriented организацией кода. Один продукт и installer; без микросервисов и облачного backend в 1.0.0.
 
-Зависимости направлены внутрь: Domain не зависит от Windows/WPF/SQLite; Application зависит от Domain и собственных абстракций; Infrastructure реализует порты Application; Desktop — composition root и UI; Privileged Broker — отдельная минимальная граница для конкретных административных операций.
+Зависимости направлены внутрь: Domain не зависит от Windows/WPF/SQLite; Application зависит от Domain и собственных абстракций; Infrastructure реализует порты Application; Desktop — composition root и UI. Привилегированный broker не входит в текущий skeleton и не планируется для 1.0.0; он может рассматриваться только для конкретной операции, если будет доказана необходимость elevation.
 
 ## Технологии
-C# / .NET 10 LTS; WPF + MVVM; SQLite; Microsoft.Extensions.Hosting/DI/Logging; Windows APIs через Infrastructure; GitHub Actions. WPF — зрелый Windows-only framework с XAML и data binding. WebView2 не обязателен для 1.0.0: добавлять только при конкретной UI-задаче. См. https://learn.microsoft.com/dotnet/desktop/wpf/introduction-to-wpf
 
-Windows 11 — основной клиент. Windows 10 поддерживается только в редакциях/каналах, входящих в актуальную матрицу .NET 10; это проверяется на CI. Не обещать поддержку Windows 10 Home/Pro после EOS. См. https://learn.microsoft.com/dotnet/core/install/windows
+C# / .NET 10 LTS; WPF + MVVM; SQLite только после утверждения требований persistence; Microsoft.Extensions.Hosting/DI/Logging — только после выбора и проверки конкретных зависимостей; Windows APIs через Infrastructure; GitHub Actions. WPF — зрелый Windows-only framework с XAML и data binding. WebView2 не обязателен для 1.0.0: добавлять только при конкретной UI-задаче. См. https://learn.microsoft.com/dotnet/desktop/wpf/introduction-to-wpf
+
+Windows 11 x64 — основной клиент 1.0.0. Windows 10 не заявлять без отдельной проверки конкретной редакции/канала в актуальной матрице .NET 10. См. https://learn.microsoft.com/dotnet/core/install/windows
 
 ## Проекты solution
-- EclipseSC.Desktop — WPF executable: Views, ViewModels, navigation, themes, DI composition; без бизнес-логики очистки и прямых OS mutations.
-- EclipseSC.Domain — CleanupCandidate, CleanupPlan, CleanupResult, StartupEntry, SystemSnapshot, safety policies.
-- EclipseSC.Application — use cases и порты: ScanCleanup, PreviewCleanup, ExecuteCleanup, GetSystemOverview, EnumerateStartupEntries, ChangeStartupEntry, GetOperationHistory, ExportDiagnosticReport.
-- EclipseSC.Infrastructure.Windows — файловая система, безопасное перечисление, system info, performance, startup, sensors.
-- EclipseSC.Infrastructure.Persistence — SQLite, repositories, versioned migrations, retention.
-- EclipseSC.Contracts — версионированные DTO/enum для IPC.
-- EclipseSC.PrivilegedBroker — минимальный UAC-launched процесс с named pipe, allowlist и ограниченными handlers; не служба.
+
+- EclipseSC.Desktop — WPF executable: Views, ViewModels, navigation, themes, DI composition; без бизнес-логики и прямых OS mutations.
+- EclipseSC.Domain — платформонезависимые модели и правила только для реально включённых функций.
+- EclipseSC.Application — use cases и порты для system overview, startup inventory/approved startup operations, settings, activity and diagnostics.
+- EclipseSC.Infrastructure.Windows — Windows adapters для system information, performance и отдельно поддерживаемых startup sources.
+- EclipseSC.Infrastructure.Persistence — локальные настройки/история и миграции, только после утверждения persistence requirements.
+- EclipseSC.Contracts — версионированные DTO/enum для IPC только если появится отдельно утверждённая IPC boundary.
+- EclipseSC.PrivilegedBroker — не включён в текущий solution; возможен только как отдельное будущее решение, не как обязательная часть 1.0.0.
 
 ## Feature areas
-SystemOverview, Cleanup, Startup, Monitoring, Settings, Activity, Diagnostics. Не создавать общий Utils/Common проект без доказанной общей ответственности.
 
-## Потоки
-Scan: UI → Application → Cleanup policy → filesystem adapter → read-only candidates → preview.
-Cleanup: подтверждение → повторная валидация → проверка пути/типа/исключений → удаление разрешённых объектов → per-item result → history.
-Privileged action: объяснение UAC → запуск broker → ACL-protected IPC → identity/protocol/allowlist validation → одна операция → результат → завершение процесса.
+1.0.0: Application shell, SystemOverview, read-only Monitoring, Startup inventory/ограниченные проверенные изменения, Settings, Activity, Diagnostics.
 
-## Данные
-Установка в Program Files. Настройки, SQLite, логи и данные приложения — в профиле пользователя, LocalAppData/EclipseSC. Не хранить содержимое удалённых файлов, пароли, cookies, tokens или документы. Экспорт отчётов маскирует чувствительные пути по умолчанию.
+Post-1.0.0 only: Cleaner, destructive filesystem operations, privileged broker unless separately justified. Не создавать общий Utils/Common проект без доказанной общей ответственности.
+
+## Future Cleaner architecture (not in 1.0.0)
+
+Если Cleaner будет отдельно одобрен после 1.0.0, возможные use cases могут включать ScanCleanup, PreviewCleanup и ExecuteCleanup. Они не являются текущими требованиями или реализованными интерфейсами. До отдельного approval запрещены production deletion services, cleanup UI и destructive filesystem operations.
+
+Любая будущая реализация должна пройти утверждённый каталог категорий, threat model, изолированный harness, same-object mutation proof и Windows 11 VM verification. Если безопасность не доказана — skip, без path-based fallback.
+
+## Data
+
+Установка в Program Files. Настройки, SQLite (если будет добавлена), логи и данные приложения — в профиле пользователя, LocalAppData/EclipseSC. Не хранить содержимое пользовательских файлов, пароли, cookies, tokens или документы. Экспорт отчётов маскирует чувствительные пути по умолчанию.
 
 ## Надёжность
-Сканирование async/cancellable с ограничением параллелизма; UI thread не блокируется; полный диск не сканируется без выбора; ошибки IO/IPC изолируются; частичная ошибка не становится ложным успехом.
+
+Сбор системных данных async/cancellable с ограничением параллелизма; UI thread не блокируется; ошибки IO/IPC изолируются; недоступные метрики явно обозначаются; частичная ошибка не становится ложным успехом.

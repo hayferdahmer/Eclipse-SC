@@ -1,6 +1,6 @@
 # Eclipse SC
 
-**Eclipse System Care** — Windows-приложение для безопасного обслуживания, очистки, диагностики и последующей оптимизации компьютера.
+**Eclipse System Care** — Windows-приложение для диагностики и безопасного обслуживания компьютера. Очистка файлов не входит в объём версии 1.0.0; см. [объём релиза](docs/product/RELEASE_1.0.0_SCOPE.md).
 
 Текущий этап: начальный solution skeleton и Windows CI. Функции обслуживания пока не реализованы. Документация в репозитории — источник истины.
 
@@ -37,6 +37,7 @@ GitHub Actions выполняет restore, format verification, Release build и
 - [Git workflow](docs/development/WORKFLOW.md)
 - [Политика документации](docs/development/DOCUMENTATION_POLICY.md)
 - [Тестовая стратегия](docs/quality/TEST_STRATEGY.md)
+- [Аудит готовности 1.0.0](docs/quality/RELEASE_READINESS_AUDIT_1.0.0.md)
 - [Инженерные референсы](docs/research/ENGINEERING_REFERENCES.md)
 - [Политика технического исследования](docs/research/RESEARCH_POLICY.md)
 - [Дизайн-система](docs/design/DESIGN_SYSTEM.md)

@@ -10,6 +10,7 @@
 - research/ — инженерные референсы и политика технического исследования.
 - quality/ — тестовая стратегия и verification reports. Cleaner harness: [CLEANER_WINDOWS_HARNESS_SPEC.md](quality/CLEANER_WINDOWS_HARNESS_SPEC.md); design review: [CLEANER_DESIGN_REVIEW.md](quality/CLEANER_DESIGN_REVIEW.md).
 - roadmap/ — этапы и состояние работ.
+- Release readiness: [аудит готовности 1.0.0](quality/RELEASE_READINESS_AUDIT_1.0.0.md).
 - releases/ — материалы конкретных релизов.
 
 Статусы должны различать Planned, In progress, Verified, Released, Deferred и Rejected. Исторические release notes не переписываются задним числом.
