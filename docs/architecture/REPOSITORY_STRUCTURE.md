@@ -16,13 +16,20 @@ Eclipse-SC/
 │   └── releases/
 ├── src/
 │   ├── EclipseSC.Desktop/
+│   │   ├── Infrastructure/
+│   │   ├── Themes/
+│   │   └── ViewModels/
 │   ├── EclipseSC.Domain/
+│   │   └── SystemOverview/
 │   ├── EclipseSC.Application/
+│   │   └── SystemOverview/
 │   ├── EclipseSC.Infrastructure.Windows/
+│   │   └── SystemOverview/
 │   ├── EclipseSC.Infrastructure.Persistence/
 │   └── EclipseSC.Contracts/
 ├── tests/
 │   └── EclipseSC.Baseline.Tests/
+│       └── SystemOverview/
 ├── Directory.Build.props
 ├── Directory.Packages.props
 ├── EclipseSC.sln
