@@ -1,6 +1,6 @@
 # Repository structure
 
-Initial solution skeleton added in PR: Windows WPF desktop executable, platform-neutral Domain/Application/Contracts, Windows and Persistence infrastructure adapters, and a baseline test project. Directories are created only when they contain real project or source files.
+Initial solution skeleton was extended with the first WPF Shell + Dashboard vertical slice: Domain system-overview models, Application provider port/use case, Windows read-only adapter, Desktop MVVM shell/theme, and Application/Domain tests. Directories are created only when they contain real project or source files.
 
 ```text
 Eclipse-SC/
