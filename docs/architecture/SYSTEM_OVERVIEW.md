@@ -22,6 +22,10 @@ Windows 11 x64 — основной клиент 1.0.0. Windows 10 не заяв
 - EclipseSC.Contracts — версионированные DTO/enum для IPC только если появится отдельно утверждённая IPC boundary.
 - EclipseSC.PrivilegedBroker — не включён в текущий solution; возможен только как отдельное будущее решение, не как обязательная часть 1.0.0.
 
+## First implemented vertical slice
+
+The WPF Shell + Dashboard slice introduces the first read-only system overview path: Desktop composition root and MVVM dashboard → Application `GetSystemOverview` use case and `ISystemOverviewProvider` port → Windows adapter using Windows APIs and read-only system queries → immutable Domain snapshot. CPU utilization is sampled over a short interval; physical memory and fixed local drives are queried without elevation. A provider failure is surfaced as an error state rather than replaced with invented data. The implementation is an initial vertical slice, not a complete 1.0.0 feature set.
+
 ## Feature areas
 
 1.0.0: Application shell, SystemOverview, read-only Monitoring, Startup inventory/ограниченные проверенные изменения, Settings, Activity, Diagnostics.
