@@ -163,13 +163,15 @@ Approved policy:
 Approved special event:
 - The offer is shown to a user whose 30-day Privilege trial has expired.
 - The offer window is 14 calendar days from trial expiry. Show the exact expiry date/time and do not use artificial countdown pressure.
-- During the window, the user may purchase a 365-day subscription at:
-  - Privilege: 50% off the standard undiscounted 365-day reference price.
-  - Owner: 25% off the standard undiscounted 365-day reference price.
-- The offer is a standalone exception. It cannot be combined with the loyalty bonus balance, Streak, anniversary, or birthday offers.
-- The offer's stated percentage is the final promotional percentage against the undiscounted annual reference price; it replaces, rather than adds to, the ordinary 30% 365-day term discount.
-- After 14 days the offer expires. Ordinary plan purchases remain available.
+- During the window, the user may purchase a 365-day subscription. The promotional percentage is applied **after** the ordinary 30% annual term discount, to the already-discounted 365-day price:
+  - Privilege: 50% additional discount from 3,276 ₽; final price **1,638 ₽**.
+  - Owner: 25% additional discount from 9,996 ₽; final price **7,497 ₽**.
+- Relative to the undiscounted 12-month list-price reference (4,680 ₽ Privilege / 14,280 ₽ Owner), these final prices represent effective total reductions of **65%** and **47.5%**, respectively.
+- The offer is a standalone exception to the loyalty programme. It cannot be combined with the bonus balance, Streak, one-year/five-year milestone, or birthday offers. No cashback bonus is earned on this promotional purchase.
+- The displayed offer must state both the additional discount and final payable price, plus the reference annual price and effective total reduction. Do not label the effective total reduction as the additional offer percentage.
+- After 14 calendar days from Trial expiry the offer expires. Ordinary plan purchases remain available at their normal prices and eligible loyalty rules.
 - Corporate is not included in this personal trial-conversion offer.
+- The final promotional prices are rounded to whole RUB because the current RUB price catalog is expressed in whole rubles. For other currencies, calculate using currency minor units and disclose rounding.
 
 This is a distinct event triggered by trial expiry; it is not a generic new-device promotion.
 
@@ -198,7 +200,9 @@ The rate follows the user's plan/status for the transaction: a FREE user making 
 - Must be recorded in an auditable ledger with separate credit/debit entries; do not silently overwrite a balance.
 - Is not applied to the exclusive post-trial offer.
 
-The exact eligible base for cashback (for example, treatment of tax, refunds, chargebacks, and bonus-funded portions) and bonus expiry policy must be defined before implementation. At minimum, refunded/charged-back purchases must not leave spendable cashback earned from the reversed payment.
+For implementation, calculate cashback on the net amount actually paid with external funds, after all percentage discounts and after deducting any bonus-balance redemption. Do not award cashback on the portion paid using bonus credit. The current rate is determined by the user's status immediately before the purchase: FREE 5%, Privilege 15%, Owner 20%. A FREE user making their first paid purchase therefore earns 5%; a renewal charged while the account is Privilege earns 15%; a renewal charged while Owner earns 20%. The post-Trial special offer is excluded and earns no cashback.
+
+The eligible base must be defined consistently with the checkout's tax presentation before implementation (recommended default: net of VAT/sales tax where the tax is separately collected). Record the base, rate, and earned amount in the immutable bonus ledger. On a full or partial refund/chargeback, reverse the corresponding cashback proportionally; if already spent, the ledger must record a negative balance or block further redemption until recovered, rather than silently deleting history. Bonus-credit expiry and applicable consumer/accounting treatment require separate review before launch.
 
 #### Streak
 
@@ -228,7 +232,9 @@ If a birthday offer and a paid-usage anniversary offer (one-year or five-year mi
 
 For ordinary eligible purchases, percentage discounts are additive percentage points against the undiscounted list price, not sequentially compounded. The term discount, Streak discount, and one compatible event discount are combined, then capped so the total effective reduction—including any bonus balance redeemed—does not exceed 40% of the undiscounted list price.
 
-The bonus balance is applied only to the remaining room under that 40% ceiling. Example: a 365-day purchase starts with a 30% term discount; a 10% Streak brings the percentage reduction to 40%, so no additional bonus balance can reduce the payable price further on that transaction.
+The bonus balance is applied only to the remaining room under that 40% ceiling. To calculate the maximum usable bonus credit, first calculate the maximum payable discount allowance as 40% of the undiscounted list price, then subtract all percentage discounts already applied. The remaining allowance is the maximum bonus amount that may be redeemed. Example: a 365-day purchase starts with a 30% term discount; a 10% Streak brings the percentage reduction to 40%, so no bonus balance can be redeemed on that transaction. If the percentage discounts total 35%, bonus credit may cover at most a further 5% of the undiscounted list price. Cashback is calculated only on the final externally paid amount, not on the list price or bonus-funded portion.
+
+For deterministic checkout arithmetic, represent RUB amounts as integer kopecks and percentage rates as exact decimal/rational values (not binary floating-point). Calculate all discount components from the undiscounted list-price reference, cap the combined ordinary reduction at 40%, apply eligible bonus credit only within the remaining cap, and round the final payable amount once to the currency's minor unit using a documented rounding mode. The same calculation engine and rounding rule must be used for quote display, payment capture, invoices, and refunds.
 
 The post-trial offer is the only currently approved exception to this ceiling: its 50% Privilege / 25% Owner price is standalone and cannot be combined with bonus balance, Streak, or other event promotions.
 
@@ -497,8 +503,8 @@ Launch gates:
 | LIC-01 | FREE sign-in requirement | **Approved:** no sign-in for local FREE; account only for trial/purchase |
 | LIC-02 | Trial start | **Approved:** first device activation after verified registration and email confirmation |
 | LIC-03 | Trial payment method | **Approved:** no payment method; no automatic charge; return to FREE at expiry |
-| LIC-04 | Trial offer | **Approved:** 14 days after expiry; 365-day Privilege −50% / Owner −25%; standalone, no stacking |
-| LIC-05 | Term discounts and loyalty stacking | **Approved:** 180d −10%, 365d −30%; compatible discounts/bonus within 40% total cap; trial offer is exclusive |
+| LIC-04 | Trial offer | **Approved:** 14 days after expiry; additional 50% off annual Privilege / 25% off annual Owner after the standard annual discount; final 1,638 ₽ / 7,497 ₽ at current RUB list prices; no loyalty stacking or cashback |
+| LIC-05 | Term discounts and loyalty stacking | **Approved:** 180d −10%, 365d −30%; ordinary compatible discounts/bonus within 40% total cap; Trial offer is exclusive |
 | LIC-06 | Billing model | Prepaid fixed term; manual renewal |
 | LIC-07 | Device transfer | One self-service transfer per rolling 30 days; support exception |
 | LIC-08 | Offline grace | Maximum 72 hours after last online validation |
@@ -507,4 +513,4 @@ Launch gates:
 | LIC-11 | Regional price list | RUB as initial hypothesis; separate EUR/other markets after tax/payment review |
 | LIC-12 | Final prices | Validate with customer research and product economics before launch |
 
-LIC-01–LIC-05 above have been explicitly approved by the user. LIC-06–LIC-12 remain recommendations requiring approval. The cashback and Streak percentages, caps, event types, eligibility and compatibility rules in §4.6 reflect approved product policy; unresolved edge cases are explicitly marked. No policy approval in this document authorizes implementation or changes the 1.0.0 scope.
+LIC-01–LIC-05 above have been explicitly approved by the user. LIC-06–LIC-12 remain recommendations requiring approval. The cashback and Streak percentages, caps, event types, eligibility and compatibility rules in §4.6 reflect approved product policy. The post-Trial discount arithmetic is approved as an additional discount applied after the ordinary annual discount. Cashback base, refund handling, rounding, and remaining edge cases are specified as implementation requirements or launch gates, not as permission to begin implementation. No policy approval in this document authorizes implementation or changes the 1.0.0 scope.
