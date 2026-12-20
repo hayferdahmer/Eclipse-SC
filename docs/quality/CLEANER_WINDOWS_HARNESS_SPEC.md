@@ -1,6 +1,7 @@
 # Cleaner — isolated Windows filesystem harness specification
 
-> Status: **Design only — no Cleaner production code and no destructive test implementation yet.**
+> Status: **Post-1.0.0 design only — no Cleaner production code and no destructive test implementation.**
+> Product decision (2026-12-20): file cleanup/deletion is excluded from 1.0.0.
 > Target: Windows 11 x64, .NET 10.
 > Research baseline: 2026-12-20.
 
