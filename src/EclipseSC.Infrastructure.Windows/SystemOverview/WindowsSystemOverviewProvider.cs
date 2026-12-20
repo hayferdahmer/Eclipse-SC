@@ -1,8 +1,8 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
-using Microsoft.Win32;
 using EclipseSC.Application.SystemOverview;
 using EclipseSC.Domain.SystemOverview;
+using Microsoft.Win32;
 
 namespace EclipseSC.Infrastructure.Windows.SystemOverview;
 
