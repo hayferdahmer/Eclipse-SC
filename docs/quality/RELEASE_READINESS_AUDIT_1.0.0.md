@@ -127,6 +127,32 @@ Do not turn on trimming, Native AOT or single-file publishing merely to reduce s
 - Publish a release verification report with exact commit, SDK/runtime, OS build, test counts, skipped tests, artifact hashes and known limitations.
 - Create the 1.0.0 tag only after all release gates pass.
 
+## 5.1 Deep review of the engineering baseline
+
+The following are not current build failures; they are release-hardening gaps found by inspecting the solution, project files and workflow.
+
+| Finding | Current evidence | Required follow-up |
+|---|---|---|
+| Analyzer baseline can drift | `global.json` allows `latestFeature`; `Directory.Build.props` uses `AnalysisLevel=latest` | Pin a deliberate .NET 10 SDK feature band and analyzer baseline for release branches; update only through a reviewed SDK-upgrade change. |
+| CI is not a publish test | Workflow restores, format-checks, builds and tests; it does not run `dotnet publish` or produce a deployable app artifact | Add a win-x64 publish job and verify the actual output, not only compilation. |
+| No explicit package security gate | Central package management is present, but CI has no explicit dependency vulnerability/license report artifact | Add NuGet vulnerability review and dependency inventory/SBOM generation; define handling for advisories and transitive packages. |
+| Runner is mutable | Workflow uses `windows-latest` | Keep this for general CI, but record runner OS/build and perform release verification on a disposable, explicitly supported Windows 11 x64 client. |
+| Architecture projects are mostly empty | Product project files exist, but source tree contains only the minimal WPF shell and baseline test | Build vertical slices; do not treat project boundaries or planned use cases as implemented features. |
+| No UI or product tests | The two tests assert target framework and runtime major version only | Add feature tests alongside each slice: view-model/application tests, Windows integration tests, UI/E2E and rollback tests. |
+| No installer/update validation | No packaging or installer project/workflow exists | Select distribution mechanism and verify install, first launch, upgrade, uninstall and user-data retention on a clean machine. |
+| No signing/provenance pipeline | No configured signing step, checksum generation or release provenance artifact | Establish certificate custody, timestamping, signature verification, SHA-256, SBOM and release provenance before public distribution. |
+| Branch protection is unverified | Earlier branch-protection API read returned 403 | Configure required checks in GitHub settings and verify them from repository settings; do not infer enforcement from a green run. |
+
+### Build configuration observations
+
+- The project dependency direction is consistent with the intended modular-monolith boundary: Domain has no project references; Application references Domain/Contracts; infrastructure references Application; Desktop is the composition root.
+- WPF Desktop targets `net10.0-windows`, while the solution currently builds Any CPU. The release pipeline must explicitly publish and test the intended `win-x64` artifact.
+- Central package management currently pins only MSTest and Microsoft.NET.Test.Sdk. No product/runtime packages have been added, which is appropriate for the skeleton; do not add DI, logging, SQLite or broker dependencies until a feature slice requires them.
+- `TreatWarningsAsErrors`, nullable reference types and deterministic build are good baseline choices. They need a stable SDK/analyzer policy so future SDK roll-forward does not silently change the warning baseline.
+- GitHub Actions use major-version action tags. For a public production release pipeline, review action pinning/update automation and least-privilege permissions as a supply-chain hardening task.
+
+These findings are planning requirements, not evidence that the current baseline CI failed. Do not combine them into one broad infrastructure rewrite; address them in small changes with their own verification.
+
 ## 6. Required automated gates
 
 The current CI is insufficient for release. Extend it in small, independently verifiable changes:
