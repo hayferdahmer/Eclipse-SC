@@ -1,6 +1,6 @@
 # WPF Shell + Dashboard — verification report
 
-Status: CI PASS on final PR head `15c99c21edffb264ba4881dc4ef74e5e8908345a` (workflow run #35). Clean Windows 11 x64 client verification remains pending; merge remains blocked until that check is recorded.
+Status: Dashboard implementation CI PASS on commit `15c99c21edffb264ba4881dc4ef74e5e8908345a` (workflow run #35). Subsequent branch commits only synchronize documentation. Clean Windows 11 x64 client verification remains pending; merge remains blocked until that check is recorded.
 
 ## Scope
 
@@ -24,4 +24,4 @@ This vertical slice adds the first user-facing Eclipse SC workflow:
 
 ## Verification boundary
 
-GitHub Actions run #35 on exact PR head `15c99c21edffb264ba4881dc4ef74e5e8908345a` passed Restore, Verify formatting, Build Release, Run tests, and Upload test results. The hosted runner was Windows Server 2025 (10.0.26100), not a clean Windows 11 client installation. A clean Windows 11 x64 client check, including UI/DPI and actual metric behavior, remains required before merge. This report does not certify performance-counter accuracy across all Windows editions or hardware configurations.
+GitHub Actions run #35 on dashboard implementation commit `15c99c21edffb264ba4881dc4ef74e5e8908345a` passed Restore, Verify formatting, Build Release, Run tests, and Upload test results. The hosted runner was Windows Server 2025 (10.0.26100), not a clean Windows 11 client installation. A clean Windows 11 x64 client check, including UI/DPI and actual metric behavior, remains required before merge. This report does not certify performance-counter accuracy across all Windows editions or hardware configurations.
