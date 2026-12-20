@@ -1,5 +1,7 @@
 # Release scope — 1.0.0
 
+Version policy and later candidate milestones: [versioning and release roadmap](../roadmap/VERSIONING_AND_RELEASE_ROADMAP.md).
+
 ## Цель
 
 Первая самостоятельная версия Eclipse SC для Windows 11 x64: понятная сводка состояния системы, безопасное ограниченное управление автозагрузкой, локальные настройки и диагностика. Приложение не обещает «магического ускорения» и не удаляет файлы пользователя в версии 1.0.0.
