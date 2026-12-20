@@ -6,11 +6,12 @@ using EclipseSC.Domain.SystemOverview;
 
 namespace EclipseSC.Desktop.ViewModels;
 
-public sealed class DashboardViewModel : ObservableObject
+public sealed class DashboardViewModel : ObservableObject, IDisposable
 {
     private readonly GetSystemOverview _getSystemOverview;
     private readonly CancellationTokenSource _lifetime = new();
     private bool _isBusy;
+    private bool _isDisposed;
     private string _status = "Готово к получению данных";
     private string? _errorMessage;
     private string _operatingSystem = "Загрузка…";
@@ -88,7 +89,17 @@ public sealed class DashboardViewModel : ObservableObject
         }
     }
 
-    public void Dispose() => _lifetime.Cancel();
+    public void Dispose()
+    {
+        if (_isDisposed)
+        {
+            return;
+        }
+
+        _isDisposed = true;
+        _lifetime.Cancel();
+        _lifetime.Dispose();
+    }
 
     private void Apply(SystemOverviewSnapshot snapshot)
     {
