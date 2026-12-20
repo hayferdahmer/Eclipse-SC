@@ -39,9 +39,9 @@ The release strategy is now explicit: deliver the useful, non-destructive core f
 | Branch protection | Not verified; prior API read returned 403 | Do not claim required checks are enforced |
 | Client verification | Hosted Windows runner only | No disposable Windows 11 client/VM evidence |
 
-## 3. Approved 1.0.0 product boundary
+## 3. 1.0.0 product boundary after the Cleaner decision
 
-The following scope decision was explicitly confirmed by the user on 2026-12-20.
+The user explicitly confirmed on 2026-12-20 that CAND-01 remains Deferred and all file cleanup/deletion is excluded from 1.0.0. The remaining core feature list below reflects the existing release scope; it is not evidence that those features are implemented or individually re-approved in this review.
 
 **Included product direction**
 1. WPF shell, MVVM/navigation, approved theme, loading/error/empty states, DPI and keyboard accessibility.
