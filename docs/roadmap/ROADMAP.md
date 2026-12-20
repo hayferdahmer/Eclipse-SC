@@ -2,15 +2,18 @@
 
 > Status: 2026-12-20. В репозитории пока только документационный фундамент; функциональность приложения не реализована.
 
-## Phase 0 — Product and architecture foundation
-Status: Approved foundation; implementation not started
+## Phase 0 — Product, architecture and research foundation
+Status: In progress — architecture foundation accepted; engineering reference library is under review
 - [x] Название и репозиторий подтверждены.
 - [x] main проверен; baseline зафиксирован.
 - [x] Product vision и scope 1.0.0.
 - [x] Архитектура, безопасность и repo structure.
+- [x] ADR-0001, ADR-0002 и ADR-0003 приняты.
 - [x] Git workflow, документационная и тестовая политика.
 - [x] Дизайн-система и политика лицензирования сторонних ассетов.
-- [x] Review/approve foundation.
+- [x] Первичная инженерная библиотека: Microsoft Learn, .NET/WPF, Windows file-system APIs, Startup, diagnostics, testing, Windows Internals, runtime issues и community discussions.
+- [x] Политика оценки источников и research-to-implementation workflow.
+- [ ] Review/merge engineering reference library PR.
 - [ ] CI и branch protection.
 - [ ] Solution/project skeleton.
 - [ ] Coding/analyzer/package baseline.
@@ -50,4 +53,4 @@ Status: Approved foundation; implementation not started
 Gaming profiles, advanced sensor support and explainable performance recommendations are future work, not 1.0.0.
 
 ## Next task
-Review/approve foundation, then create solution skeleton and Windows CI. Do not implement deletion logic before category spec, threat review and test harness exist.
+Review and merge the engineering reference library PR. Then establish Windows CI and the solution skeleton. Do not implement deletion logic before category spec, threat review and isolated test harness exist.
