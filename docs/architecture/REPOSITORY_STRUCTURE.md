@@ -7,6 +7,7 @@ Eclipse-SC/
 ├── .github/ (workflows/, ISSUE_TEMPLATE/, PULL_REQUEST_TEMPLATE.md, CODEOWNERS)
 ├── docs/
 │   ├── product/ (vision, release scope, requirements/<feature-id>/)
+│   ├── design/ (design system, asset policy, asset register)
 │   ├── architecture/ (system overview, security, data, diagrams, ADR/)
 │   ├── development/ (workflow, documentation policy, standards/)
 │   ├── quality/ (test strategy, test-plans/, verification/)
