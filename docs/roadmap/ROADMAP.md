@@ -1,6 +1,6 @@
 # Eclipse SC roadmap
 
-> Status: 2026-12-20. Engineering reference library merged. Initial solution skeleton and Windows CI baseline verified. No maintenance features have been implemented.
+> Status: 2026-12-20. Engineering reference library merged. Initial solution skeleton and Windows CI baseline verified. The first WPF Shell + Dashboard vertical slice is under implementation; no maintenance or mutation features have been implemented.
 
 ## Phase 0 — Product, architecture and research foundation
 
@@ -13,22 +13,22 @@ Status: In progress
 - [x] Engineering reference library and research policy merged in PR #1.
 - [x] Initial solution skeleton and Windows CI verified in PR #2; [verification report](../quality/verification/2026-12-20-initial-windows-ci.md).
 - [x] 1.0.0 Cleaner decision: CAND-01 Deferred; all file-cleanup/deletion functionality excluded from 1.0.0.
-- [ ] Cleaner catalog/threat-model/harness review for any post-1.0.0 proposal (PR #3 remains Draft).
+- [ ] Cleaner catalog/threat-model/harness review for any post-1.0.0 proposal (documentation merged; review/approval gates remain open).
 - [ ] CI required checks and main branch protection.
 - [ ] Dependency baseline and code analyzers review.
 
 ## Phase 1 — 1.0.0 shell
 
-- [ ] WPF shell, MVVM, navigation and approved design system.
-- [ ] Dependency injection, logging and exception boundaries.
+- [x] Initial WPF shell, MVVM dashboard state, refresh command and centralized dark design tokens (first vertical slice; navigation beyond Dashboard remains pending).
+- [x] Explicit Desktop composition root and global UI/task exception boundaries for the initial shell; structured logging/DI framework selection remains pending.
 - [ ] Settings storage and SQLite migrations, only after persistence requirements are approved.
 - [x] CI build and baseline tests.
 
 ## Phase 2 — System overview
 
-- [ ] OS/system information.
-- [ ] CPU/RAM/disk metrics.
-- [ ] Dashboard and unsupported-data states.
+- [x] Initial read-only OS identity and processor identity/count retrieval.
+- [x] Initial sampled CPU utilization, physical memory and fixed local drive metrics via Windows adapter.
+- [x] Initial Dashboard with loading, success, provider-error and empty-drive states; Windows 11 client verification remains pending.
 
 ## Phase 3 — Startup Manager
 
