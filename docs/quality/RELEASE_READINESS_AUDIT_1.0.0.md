@@ -3,23 +3,23 @@
 > Audit date: 2026-12-20  
 > Audited baseline: `main` at `108bdb1ac5c9fb69e49681e18464c994bf459ec7`  
 > Related safety design: [PR #3](https://github.com/hayferdahmer/Eclipse-SC/pull/3), still Draft  
-> Result: **Not release-ready. No production feature is implemented.**  
-> This document is a factual readiness assessment and execution plan. It does not approve scope changes, Cleaner implementation, a merge, or a release.
+> Product decision: **CAND-01 Deferred; all file-cleanup/deletion functionality excluded from 1.0.0.**  
+> Result: **Not release-ready. No production feature is implemented.**
 
 ## 1. Executive decision
 
-A public Eclipse SC 1.0.0 release cannot responsibly be produced from the audited repository state today.
+A public Eclipse SC 1.0.0 release cannot responsibly be produced from the audited repository state today. The user has resolved the Cleaner scope conflict: 1.0.0 will ship without file cleanup or deletion. CAND-01 remains Deferred; it is not an implicit future implementation authorization.
 
 The repository currently contains:
 - a .NET 10 / WPF solution skeleton;
-- an empty/minimal WPF application shell;
+- a minimal WPF application shell;
 - project boundaries for Domain, Application, Contracts and Windows/Persistence infrastructure;
 - one baseline test project with two environment-baseline tests;
 - a Windows CI workflow that restores, verifies formatting, builds Release, runs tests and uploads TRX.
 
-The repository does **not** contain implemented system overview, monitoring, Cleaner, Startup Manager, settings persistence, activity/reporting, installer, release packaging, signing workflow or product-level tests. The baseline CI passing is not product verification.
+The repository does **not** contain implemented system overview, monitoring, Startup Manager, settings persistence, activity/reporting, installer, release packaging, signing workflow or product-level tests. The baseline CI passing is not product verification.
 
-The correct immediate goal is to remove ambiguity, freeze a truthful 1.0.0 scope and execute feature slices in dependency order. A calendar deadline must not override data-loss, security, rollback or release-integrity gates.
+The release strategy is now explicit: deliver the useful, non-destructive core first; do not rush a Cleaner into 1.0.0. A calendar deadline must not override data-loss, rollback, security or release-integrity gates.
 
 ## 2. Verified baseline
 
@@ -32,28 +32,39 @@ The correct immediate goal is to remove ambiguity, freeze a truthful 1.0.0 scope
 | Persistence | Project file only; no SQLite package/provider | No durable settings/history |
 | Tests | Two baseline runtime/target-framework tests | No feature, security, UI or persistence coverage |
 | CI | Restore, format, Release build, tests, TRX upload | Build gate only |
-| Cleaner safety | Draft catalog, threat model and harness spec in PR #3 | Design not approved; no implementation |
+| Cleaner safety | Draft catalog, threat model and harness spec in PR #3 | Design review artifacts only; no implementation |
 | Startup Manager | No implementation or rollback tests | Not releasable |
 | Packaging | No publish/package/installer workflow | No user-ready distribution |
 | Signing | No configured signing/release provenance | Public production artifact not ready |
 | Branch protection | Not verified; prior API read returned 403 | Do not claim required checks are enforced |
 | Client verification | Hosted Windows runner only | No disposable Windows 11 client/VM evidence |
 
-## 3. Blocking inconsistencies and decisions
+## 3. Approved 1.0.0 product boundary
 
-### 3.1 Cleaner scope conflict
+The following scope decision was explicitly confirmed by the user on 2026-12-20.
 
-`docs/product/RELEASE_1.0.0_SCOPE.md` currently lists cleanup of the current user's temporary files as a 1.0.0 must-have. PR #3's catalog explicitly leaves CAND-01 Deferred and states that no category is approved for deletion.
+**Included product direction**
+1. WPF shell, MVVM/navigation, approved theme, loading/error/empty states, DPI and keyboard accessibility.
+2. Dashboard with truthful OS, CPU, memory and disk information, including unavailable/unsupported states.
+3. Startup inventory limited to explicitly supported sources. Mutation only if backup, restore and verification are complete.
+4. Local settings, privacy controls, bounded logs and diagnostic export with path redaction.
+5. Activity/history only for operations that actually exist and whose outcomes can be recorded reliably.
+6. Release packaging, installation/update/uninstall verification, signing and artifact integrity evidence.
 
-These statements cannot both remain true.
+**Cleaner decision — approved exclusion**
+- CAND-01 (current user's temporary directory): **Deferred; excluded from 1.0.0**.
+- CAND-02 (Eclipse SC-owned transient workspace): not implemented; no cache/workspace will be created merely to make cleanup possible.
+- CAND-03 (third-party application temp data): Rejected for 1.0.0.
+- No file deletion or cleanup feature is part of 1.0.0. Do not show a fake scan, simulated freed-space number or disabled Cleaner as an available feature.
+- No substitute category may be added (Downloads, browser data, game data, Windows servicing data or other application caches).
+- Any post-1.0.0 Cleaner proposal requires a new product decision, approved category catalog, threat model, harness, disposable Windows 11 VM evidence and separate implementation authorization.
 
-**Safe default pending explicit product decision:** CAND-01 remains Deferred; no Cleaner deletion category is enabled or advertised. The release scope must be revised before implementation planning is treated as approved. Do not silently downgrade the safety requirements or infer approval from a passing documentation CI run.
+**Never add to 1.0.0 to meet a date**
+Registry repair, RAM optimization, service/driver changes, system-wide elevated cleanup, permanent service, automatic background deletion, cloud account/telemetry, game booster or undocumented system modifications.
 
-### 3.2 Platform support
+## 4. Platform and deployment decisions still required
 
 The release target should be Windows 11 x64. .NET 10's current Windows support table lists Windows 10 only for specified LTSC/Enterprise releases, not general Windows 10 Home/Pro. Any broader Windows 10 claim requires a separately defined and tested support matrix.
-
-### 3.3 Runtime and deployment
 
 .NET 10 is LTS. The application still needs an explicit deployment decision:
 - framework-dependent versus self-contained;
@@ -64,33 +75,13 @@ The release target should be Windows 11 x64. .NET 10's current Windows support t
 
 Do not turn on trimming, Native AOT or single-file publishing merely to reduce size. WPF compatibility and runtime behavior must be verified for the selected publishing mode. A self-contained build also needs a deliberate security-update strategy because its bundled runtime is not automatically replaced by a machine-wide runtime update.
 
-## 4. Recommended 1.0.0 delivery boundary
-
-The following is a proposal for a review, not an approved scope change.
-
-**Core 1.0.0 product**
-1. WPF shell, navigation, theme, loading/error/empty states, DPI and keyboard accessibility.
-2. Dashboard with truthful OS, CPU, memory and disk information, including unavailable/unsupported states.
-3. Startup inventory limited to explicitly supported sources. Mutation only if backup, restore and verification are complete.
-4. Local settings, privacy controls, bounded logs and diagnostic export with path redaction.
-5. Activity/history only for operations that actually exist and whose outcomes can be recorded reliably.
-
-**Cleaner**
-- Exclude destructive cleanup from 1.0.0 unless the catalog, threat model and harness are explicitly approved, the harness is implemented and passes on a disposable Windows 11 environment, the implementation is separately authorized, and the complete adversarial matrix passes.
-- If the user chooses to keep CAND-01 Deferred, do not show a fake scan, simulated freed-space number or disabled feature presented as available functionality.
-- Do not replace it with third-party app caches, Downloads, browser data, game data, Windows servicing data or other broader categories.
-
-**Never add to 1.0.0 to meet a date**
-Registry repair, RAM optimization, service/driver changes, system-wide elevated cleanup, permanent service, automatic background deletion, cloud account/telemetry, game booster, or undocumented cleanup targets.
-
 ## 5. Execution order and release gates
 
 ### Gate A — product and safety decisions
-- Resolve the conflict between release scope and cleanup catalog.
-- Review PR #3 catalog, threat model and harness specification individually.
-- Preserve CAND-01 as Deferred unless the user explicitly chooses otherwise and evidence supports approval.
-- Freeze the supported OS/runtime matrix and the exact 1.0.0 feature list.
-- Record all decisions as ADRs or product-scope changes.
+- [x] Resolve Cleaner conflict: all file cleanup/deletion excluded from 1.0.0; CAND-01 Deferred.
+- [ ] Review PR #3 catalog, threat model and harness specification individually. This does not block the non-Cleaner 1.0.0 scope, but remains mandatory before any future Cleaner work.
+- [ ] Freeze supported OS/runtime matrix and remaining exact 1.0.0 feature requirements.
+- [ ] Record technical decisions as ADRs/product scope changes.
 
 ### Gate B — application foundation
 - Implement composition root and dependency injection.
@@ -111,8 +102,9 @@ Registry repair, RAM optimization, service/driver changes, system-wide elevated 
 - Add mutation only for an allowlisted type with a durable pre-change snapshot, rollback and post-change verification.
 - Test malformed/missing targets, ACL denial, cancellation, restore and unknown/system/security entry preservation.
 
-### Gate E — Cleaner (conditional)
-- Do not start implementation until all safety approval gates are satisfied.
+### Gate E — Cleaner (post-1.0.0 only; separately authorized)
+- No Cleaner implementation is planned for 1.0.0.
+- Before any future implementation, review and approve the category catalog, threat model and harness.
 - Implement the isolated harness before production deletion code.
 - Complete teardown safety, adversarial fixtures and disposable Windows 11 VM verification.
 - Approve one narrowly scoped category at a time; no category inherits approval from another.
@@ -157,7 +149,6 @@ Do not make tests pass by suppressing warnings, skipping security cases, or retr
 - [ ] No open Critical/High security or data-loss defects.
 - [ ] All advertised features implemented and tested.
 - [ ] Startup rollback proven, if Startup mutation is included.
-- [ ] Cleaner safety gates fully passed, if Cleaner deletion is included.
 - [ ] CI green on the exact release commit.
 - [ ] Windows 11 x64 clean-machine verification complete.
 - [ ] Installer, upgrade and uninstall verified.
@@ -165,6 +156,7 @@ Do not make tests pass by suppressing warnings, skipping security cases, or retr
 - [ ] Privacy, accessibility and diagnostics review complete.
 - [ ] README, changelog, known limitations and release report synchronized.
 - [ ] Release tag points to the verified commit.
+- [ ] Cleaner is explicitly absent from 1.0.0 feature claims and UI.
 
 ## 8. Source references
 
@@ -177,4 +169,4 @@ Do not make tests pass by suppressing warnings, skipping security cases, or retr
 
 ## 9. Status
 
-This audit is documentation-only. It does not implement features, approve CAND-01, authorize Cleaner code, change the default branch, merge PR #3, create a release tag, or claim 1.0.0 is ready.
+This audit is documentation-only. It does not implement features, authorize Cleaner code, change the default branch, merge PR #3, create a release tag, or claim 1.0.0 is ready.
