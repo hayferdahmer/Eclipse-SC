@@ -3,13 +3,14 @@
 > Status: 2026-12-20. В репозитории пока только документационный фундамент; функциональность приложения не реализована.
 
 ## Phase 0 — Product and architecture foundation
-Status: In progress
+Status: Approved foundation; implementation not started
 - [x] Название и репозиторий подтверждены.
 - [x] main проверен; baseline зафиксирован.
 - [x] Product vision и scope 1.0.0.
 - [x] Архитектура, безопасность и repo structure.
 - [x] Git workflow, документационная и тестовая политика.
-- [ ] Review/approve foundation.
+- [x] Дизайн-система и политика лицензирования сторонних ассетов.
+- [x] Review/approve foundation.
 - [ ] CI и branch protection.
 - [ ] Solution/project skeleton.
 - [ ] Coding/analyzer/package baseline.
