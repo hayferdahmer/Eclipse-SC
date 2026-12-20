@@ -37,6 +37,7 @@ GitHub Actions выполняет restore, format verification, Release build и
 - [Git workflow](docs/development/WORKFLOW.md)
 - [Политика документации](docs/development/DOCUMENTATION_POLICY.md)
 - [Тестовая стратегия](docs/quality/TEST_STRATEGY.md)
+- [Аудит готовности 1.0.0](docs/quality/RELEASE_READINESS_AUDIT_1.0.0.md)
 - [Инженерные референсы](docs/research/ENGINEERING_REFERENCES.md)
 - [Политика технического исследования](docs/research/RESEARCH_POLICY.md)
 - [Дизайн-система](docs/design/DESIGN_SYSTEM.md)
