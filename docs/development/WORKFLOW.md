@@ -17,14 +17,15 @@
 
 ## Current toolchain target
 
-- Rust stable with Windows MSVC target.
-- Node.js 22.
-- Tauri 2, React, TypeScript and Vite.
+- Node.js 24.
+- Rust stable with Windows MSVC target; project MSRV 1.92.
+- Tauri Rust crate 2.13.1, Tauri CLI 2.13.1 and JS API 2.13.0.
+- React 19.3.1, TypeScript 7.0.2, Vite 8.4.5, Vitest 5.1.2.
 - Rust: `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test`.
 - Frontend: TypeScript typecheck, Vitest, Vite production build.
 - Desktop E2E: Playwright on Windows for packaged/runtime scenarios (planned, not yet configured).
 
-Exact direct frontend dependencies are pinned in `apps/desktop/package.json`. The first scaffold CI run temporarily generates npm and Cargo lockfiles to bootstrap dependency resolution; review and commit those generated lockfiles, then remove lockfile generation from CI and use committed lockfiles only. This bootstrap is a known temporary reproducibility gap.
+Direct frontend dependencies are pinned exactly in `apps/desktop/package.json`; Tauri Rust dependencies are pinned in `Cargo.toml`. The first scaffold CI run temporarily generates npm and Cargo lockfiles to bootstrap dependency resolution; review and commit those generated lockfiles, then remove lockfile generation from CI and use committed lockfiles only. This bootstrap is a known temporary reproducibility gap.
 
 ## Security and dependency review
 
