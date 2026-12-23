@@ -10,6 +10,7 @@ const navigation: { id: Page; label: string; icon: string }[] = [
   { id: "system", label: "Система", icon: "⌘" },
   { id: "startup", label: "Автозагрузка", icon: "↗" },
   { id: "settings", label: "Настройки", icon: "⚙" },
+  { id: "about", label: "О приложении", icon: "ⓘ" },
 ];
 
 export default function App() {
