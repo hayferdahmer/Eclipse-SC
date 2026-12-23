@@ -1,23 +1,33 @@
-# .NET
-**/bin/
-**/obj/
-.artifacts/
-TestResults/
+# Node / frontend
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.vite/
+playwright-report/
+test-results/
 coverage/
-.vs/
-.idea/
+
+# Rust / Tauri
+target/
+**/target/
+*.pdb
+*.dSYM/
+
+# IDE and local environment
 .vscode/*
 !.vscode/extensions.json
-*.user
-*.suo
+.idea/
 .env
 .env.*
 !.env.example
-secrets.json
-*.pfx
-*.p12
-*.snk
-*.key
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local application data and secrets
 *.db
 *.db-shm
 *.db-wal
@@ -25,12 +35,16 @@ secrets.json
 *.sqlite3
 logs/
 local-data/
+secrets.json
+*.pfx
+*.p12
+*.key
+
+# Build artifacts / installers
+.artifacts/
 *.msi
 *.msix
 *.appx
 *.exe
 *.zip
 *.nupkg
-.DS_Store
-Thumbs.db
-Desktop.ini

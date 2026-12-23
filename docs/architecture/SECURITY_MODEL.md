@@ -1,36 +1,52 @@
 # Security model
 
-## Угрозы
+## Security objectives
 
-Случайное удаление личных/системных данных; path traversal и reparse-point обходы; TOCTOU; злоупотребление elevation/IPC; повреждение автозагрузки; подмена обновления; утечка путей/диагностики.
+Eclipse SC must not damage user data, silently change Windows configuration, or expose broad native capabilities to frontend code. The 1.0.0 application is read-only with respect to system configuration.
 
-Подробная модель угроз потенциального Cleaner после 1.0.0, включая активы, границы доверия, сценарии TM-01–TM-14 и review gates, находится в [CLEANER_THREAT_MODEL.md](../security/CLEANER_THREAT_MODEL.md). Этот документ остаётся общей политикой безопасности проекта. Файловые cleanup/deletion операции не входят в 1.0.0.
+## Trust boundaries
+
+1. **Frontend (React/WebView):** presentation layer; treat all frontend input as untrusted.
+2. **Tauri IPC:** explicit allowlist of typed commands; validate every argument and bound every result.
+3. **Rust application/domain:** enforce product rules and stable error handling independently of the UI.
+4. **Windows infrastructure:** read only the OS information required by approved features.
+5. **Local settings:** per-user data, versioned JSON; no secrets.
 
 ## Least privilege
 
-Desktop работает без elevation. Отдельная операция, если требует прав, объясняет причину и использует минимальный broker. Не запускать всё приложение администратором. Постоянная Windows-служба не входит в 1.0.0.
+- Run as the current interactive user; no mandatory administrator elevation.
+- No privileged broker, Windows service, driver or scheduled task.
+- Do not request UAC merely to read dashboard or startup inventory.
+- If a future feature requires elevation, it is outside this ADR and needs separate product approval, threat model and security ADR.
 
-## Future Cleaner safety — not in 1.0.0
+## Tauri hardening
 
-Следующие требования относятся только к возможному Cleaner после 1.0.0 и не являются обещанием или разрешением на реализацию:
-- Scan должен быть read-only; удаление возможно только для отдельно одобренных allowlisted категорий.
-- Не следовать по symlink/junction/reparse points.
-- Канонизировать путь и проверять разрешённый корень.
-- Повторно проверять объект непосредственно перед действием; учитывать TOCTOU и сохранять привязку к тому же объекту.
-- Не удалять рекурсивно непроверенное содержимое; не использовать cmd/PowerShell/wildcard shell deletion.
-- При сомнении — skip, а не elevated retry.
-- Системные каталоги и пользовательские документы запрещены без отдельного ADR и явного UX.
+- Register only commands used by implemented features.
+- Scope capabilities to the main window and minimum required permissions.
+- Do not enable shell, arbitrary process execution, broad filesystem access, arbitrary URL opening or generic OS plugins by default.
+- Do not accept arbitrary paths, registry keys, executable names or command lines from the frontend.
+- Validate identifiers, ranges and enum values in Rust even when TypeScript types exist.
+- Keep CSP restrictive; avoid remote content and remote scripts.
+- Pin dependencies and review advisories, provenance and licenses.
+- Treat plugin permissions as security-sensitive code changes.
 
-## Broker IPC
+## 1.0.0 operation policy
 
-Named pipe с ограничивающим ACL; проверка Windows identity клиента; версия протокола; лимит размера, timeout, cancellation; типизированные DTO; allowlist операций. Не принимать произвольные executable paths, command lines, scripts или registry paths. PID/имя процесса сами по себе не подтверждают подлинность. Документация: https://learn.microsoft.com/windows/apps/develop/communication/interprocess-communication
+Dashboard, System and Startup are read-only. Startup inventory is restricted to documented, supported sources. Unknown entries remain unknown; they are not labelled safe, enabled or disabled based on assumptions.
 
-## Startup
+No file cleanup/deletion, registry repair, startup mutation, service/driver control, Defender/firewall/UAC changes, pagefile or power-plan changes are allowed in 1.0.0.
 
-Только явно поддержанные источники и типы. Снимок исходного значения до изменения. Восстановление и проверка результата. Не отключать службы, драйверы, защитные или системные задачи, неизвестные записи.
+## Local privacy
 
-## Privacy and supply chain
+- No account, cloud backend, telemetry, advertising or remote control.
+- Do not collect file contents, credentials, browser cookies, sessions or tokens.
+- Settings stay in the current user's application data directory.
+- Logs, if introduced, must be bounded and avoid sensitive paths by default.
 
-Local-first; telemetry off by default. Не собирать имена/содержимое файлов для аналитики. Не хранить credentials, passwords, cookies, sessions или tokens. Логи ограничены; экспорт маскирует пути. Публичный production-релиз требует проверки подписи пакета и происхождения; неподписанный артефакт честно помечается.
+## Future Cleaner — blocked
 
-Любая операция с файлами, реестром, автозагрузкой, правами, службами или elevated code требует feature spec, threat review, negative tests, rollback tests и security review до merge.
+The existing Cleaner catalog, threat model and harness documents are research/design material only. They do not authorize production deletion code. Any future Cleaner requires a separate scope decision, reviewed threat model, isolated test harness, negative tests, same-object verification and disposable Windows 11 evidence.
+
+## Release supply chain
+
+Public production artifacts require dependency/license review, reproducible release metadata where practical, SHA-256 checksums, SBOM and code-signing status disclosure. Never claim an artifact is signed until the signature is verified.

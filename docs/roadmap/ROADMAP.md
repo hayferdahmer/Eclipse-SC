@@ -1,61 +1,69 @@
 # Eclipse SC roadmap
 
-> Status: 2026-12-20. Engineering reference library merged. Initial solution skeleton and Windows CI baseline verified. No maintenance features have been implemented.
+> **Last updated:** 2026-12-23. The Tauri 2 + Rust + TypeScript architecture is approved and the documentation migration is being established in `main`. The new desktop application has not yet been implemented.
 
-## Phase 0 — Product, architecture and research foundation
+## Phase 0 — Product and architecture foundation
 
-Status: In progress
-- [x] Product vision and initial 1.0.0 scope.
-- [x] Architecture, security model and repository structure.
-- [x] ADR-0001, ADR-0002 and ADR-0003 accepted.
-- [x] Git workflow, documentation and test strategy.
-- [x] Design system and third-party asset policy.
-- [x] Engineering reference library and research policy merged in PR #1.
-- [x] Initial solution skeleton and Windows CI verified in PR #2; [verification report](../quality/verification/2026-12-20-initial-windows-ci.md).
-- [x] 1.0.0 Cleaner decision: CAND-01 Deferred; all file-cleanup/deletion functionality excluded from 1.0.0.
-- [ ] Cleaner catalog/threat-model/harness review for any post-1.0.0 proposal (PR #3 remains Draft).
-- [ ] CI required checks and main branch protection.
-- [ ] Dependency baseline and code analyzers review.
+- [x] Product vision and 1.0.0 safety boundaries.
+- [x] Cleaner excluded from 1.0.0.
+- [x] Local-first privacy principles and asset licensing policy.
+- [x] ADR-0005: Tauri 2 + Rust + React/TypeScript accepted.
+- [ ] Complete documentation consistency pass and verify all internal links.
+- [ ] Pin and review initial Rust/npm dependencies before adding them.
+- [ ] Define Windows 11 x64 development and clean-machine verification baseline.
 
-## Phase 1 — 1.0.0 shell
+## Phase 1 — Tauri application foundation
 
-- [ ] WPF shell, MVVM, navigation and approved design system.
-- [ ] Dependency injection, logging and exception boundaries.
-- [ ] Settings storage and SQLite migrations, only after persistence requirements are approved.
-- [x] CI build and baseline tests.
+- [ ] Create `apps/desktop` using Tauri 2, Rust stable/MSVC, React, TypeScript and Vite.
+- [ ] Establish strict TypeScript, ESLint/formatting and Rust quality gates.
+- [ ] Create minimal Tauri capabilities and explicit typed command registration.
+- [ ] Implement application shell and navigation with realistic loading/empty/error states.
+- [ ] Add Vitest + Testing Library and `cargo test` baseline.
+- [ ] Add Playwright smoke tests for desktop navigation.
 
-## Phase 2 — System overview
+## Phase 2 — Visual prototype
 
-- [ ] OS/system information.
-- [ ] CPU/RAM/disk metrics.
-- [ ] Dashboard and unsupported-data states.
+- [ ] Implement graphite visual foundation, restrained burgundy accent, typography, spacing and component tokens.
+- [ ] Build Dashboard, System, Startup (read-only), Settings and About screens.
+- [ ] Review the design at common Windows resolutions and DPI scales.
+- [ ] Verify keyboard navigation, focus states, contrast and reduced-motion behavior.
+- [ ] Register every third-party asset and font in `ASSET_REGISTER.md` after license verification.
 
-## Phase 3 — Startup Manager
+## Phase 3 — Read-only Windows core
 
-- [ ] Supported source inventory.
-- [ ] Read-only enumeration.
-- [ ] Safe enable/disable only for reviewed entry types, with backup.
-- [ ] Restore and verification.
-- [ ] System/security/unknown entry exclusions.
+- [ ] Implement OS/device information provider in Rust.
+- [ ] Implement CPU, memory and disk metrics with explicit unavailable/error states.
+- [ ] Implement supported Startup inventory without mutation.
+- [ ] Add bounded refresh, cancellation and failure isolation.
+- [ ] Compare reported values with Windows tools on Windows 11 x64.
+- [ ] Confirm no elevation is requested.
 
-## Phase 4 — Release hardening
+## Phase 4 — Local settings and packaging
 
-- [ ] Local settings, activity/history and diagnostic export.
-- [ ] Accessibility, DPI and UI/E2E verification.
-- [ ] Dependency/security review.
-- [ ] Installer, uninstall and upgrade tests.
-- [ ] Code signing and release pipeline.
-- [ ] Clean Windows 11 x64 verification.
-- [ ] Full 1.0.0 verification report, checksums and release tag.
+- [ ] Versioned JSON settings with safe fallback and atomic write behavior.
+- [ ] NSIS per-user `.exe` installer.
+- [ ] Verify install, first run, relaunch, upgrade and uninstall on a clean Windows 11 x64 machine.
+- [ ] Confirm WebView2 behavior and document prerequisites.
+- [ ] Add release artifact checksum, SBOM and signing verification.
 
-## Later — Cleaner (not part of 1.0.0)
+## Phase 5 — 1.0.0 release candidate
 
-CAND-01 remains Deferred. Any future Cleaner work requires a separate product decision and approval of the category catalog, threat model, isolated harness and disposable Windows 11 evidence. Do not infer implementation authorization from PR #3's documentation CI.
+- [ ] Full Rust/frontend/E2E suite green on exact release commit.
+- [ ] Security, dependency and license review.
+- [ ] Accessibility and DPI review.
+- [ ] Clean-machine installation report.
+- [ ] Known limitations, changelog and release notes.
+- [ ] Signed public production artifact and SHA-256.
 
-## Later — RASKOL Ultimate
+## Deferred / excluded
 
-Gaming profiles, advanced sensor support and explainable performance recommendations are future work, not 1.0.0.
+- Cleaner and all deletion operations: Deferred, not part of 1.0.0.
+- Startup mutation: excluded from 1.0.0.
+- SQLite: only after a demonstrated persistence need.
+- Accounts, cloud, telemetry, advertising, payments and subscription enforcement: not in 1.0.0.
+- Privileged broker, Windows service and drivers: not in 1.0.0.
+- Game profiles, FPS booster and automatic tuning: future product discussion only.
 
-## Scope guard
+## Scope and status rules
 
-Do not claim a feature is implemented because its project boundary or interface exists. Do not begin Cleaner harness code or Cleaner production code without explicit approval of the category catalog, threat model and harness. Do not add a Privileged Broker, SQLite dependency, logging framework, installer or other package merely because the architecture anticipates it; require a feature need and reviewed decision first.
+A directory, interface, mockup or documentation item does not prove implementation. Mark work Verified only with tests and evidence from the target environment. Never report a clean Windows installation or signed release unless it was actually performed and recorded.

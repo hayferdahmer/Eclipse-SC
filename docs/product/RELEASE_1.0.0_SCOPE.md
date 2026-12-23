@@ -1,47 +1,93 @@
-# Release scope — 1.0.0
+# Eclipse SC 1.0.0 — Release Scope
 
-## Цель
+- **Status:** Approved scope; implementation not yet started.
+- **Target platform:** Windows 11 x64.
+- **Architecture:** Tauri 2 + Rust + React/TypeScript; see [ADR-0005](../architecture/ADR/0005-tauri2-rust-typescript.md).
+- **Primary release objective:** deliver a polished, reliable desktop application and validate the complete per-user `.exe` installation lifecycle.
 
-Первая самостоятельная версия Eclipse SC для Windows 11 x64: понятная сводка состояния системы, безопасное ограниченное управление автозагрузкой, локальные настройки и диагностика. Приложение не обещает «магического ускорения» и не удаляет файлы пользователя в версии 1.0.0.
+## Product promise
 
-## Must have
+Eclipse SC 1.0.0 gives users a clear overview of their PC and a small set of safe, read-only system views. It must not claim to optimize, clean or modify Windows when it does not do so.
 
-**Application shell:** WPF shell, MVVM/navigation, Eclipse SC theme, состояния загрузки/ошибки/пустых данных, DPI scaling, клавиатурная доступность, локальные настройки и ограниченные логи.
+## Included features
 
-**System overview:** ОС/версия/архитектура; CPU model/load; RAM total/used/available; диски total/free. Только read-only сбор данных, без постоянного elevation. Недоступные метрики явно обозначаются как unavailable, не подменяются вымышленными значениями.
+### 1. Dashboard
 
-**Startup:** инвентаризация только документированных и явно поддерживаемых источников; отображение имени, пути/издателя, источника и состояния. Изменение — только для отдельно allowlisted типов записей, с подтверждением, сохранением исходного состояния, rollback и post-change verification. Не отключать службы, драйверы, системные/защитные задачи и неизвестные записи. Если восстановление не доказано, изменение такого типа не включать.
+- Windows version and basic device summary.
+- CPU utilization, memory utilization and disk capacity/usage where reliable data is available.
+- Clear loading, unavailable, stale and error states.
+- Periodic refresh with bounded resource usage; no UI-thread blocking.
 
-**Settings/diagnostics:** локальные пользовательские настройки; privacy controls; bounded local logs; диагностический экспорт с предварительным просмотром и маскированием персональных путей. История содержит только факты реально выполненных операций, без содержимого пользовательских файлов.
+### 2. System
 
-**Delivery:** CI, воспроизводимая Release-сборка, установка/обновление/удаление, проверка подписи и контрольных сумм. Подпись обязательна для публичного production-релиза; неподписанный артефакт нельзя называть подписанным.
+- Windows edition/version/build and architecture.
+- Basic processor, memory and storage information available without elevation.
+- Explicit unavailable/unknown state rather than fabricated values.
 
-## Explicitly out of scope for 1.0.0
+### 3. Startup Manager — read-only
 
-**Cleaner / deletion:** удаление временных файлов пользователя, third-party application caches, app-owned transient data и любые другие файловые cleanup-операции. CAND-01 (current user's temporary directory) имеет статус Deferred и не входит в 1.0.0. CAND-02 не реализуется: Eclipse SC не создаёт для Cleaner отдельный cache/workspace. CAND-03 отклонена для 1.0.0. В интерфейсе нельзя показывать фиктивное сканирование, обещание освобождённого места или неработающую очистку как доступную функцию.
+- Enumerate only explicitly supported startup sources.
+- Display publisher/target metadata only when it can be obtained reliably.
+- Unknown or unsupported entries remain clearly marked as unknown.
+- No enable/disable, delete, edit or repair action in 1.0.0.
 
-Также исключены:
-- Registry cleaner/repair.
-- WinSxS, Windows Installer cache, DriverStore, Prefetch, restore points, Windows Update/servicing data.
-- Downloads, Desktop, Documents, Pictures, Videos, Music, Recycle Bin и игровые сохранения.
-- Cookies, passwords, sessions, browser profiles и third-party application data.
-- RAM optimizer; изменение pagefile, power plans, Defender, firewall, UAC, драйверов, BCD.
-- Игровой режим/FPS booster.
-- Аккаунты, реклама и telemetry by default.
-- Постоянная Windows Service и системно-привилегированная очистка.
+### 4. Settings
+
+- Theme preference.
+- Language preference.
+- Small local preferences stored as versioned JSON in the current user's application data directory.
+- Safe fallback for missing or malformed settings.
+
+### 5. About
+
+- Product name and version.
+- Third-party notices and license information.
+- Basic support/project information.
+
+### 6. Windows installer
+
+- Tauri 2 NSIS `.exe` bundle.
+- Per-user installation (`currentUser`) without mandatory UAC.
+- Start menu shortcut and optional desktop shortcut.
+- Verify install, first launch, relaunch, upgrade and uninstall.
+- Test residual user settings behavior and document uninstall policy.
+- SHA-256 for release artifacts; production signing is required before public distribution.
+
+## Explicitly excluded
+
+- Cleaner and all file deletion/cleanup operations, including temporary files and third-party caches.
+- Registry cleaner, registry repair or arbitrary registry writes.
+- Startup enable/disable or editing.
+- RAM optimizer, memory purge, process killing or automatic app closing.
+- Changes to pagefile, power plans, Defender, firewall, UAC, drivers, services, BCD or Windows Update.
+- Overclocking, FPS booster, game profiles or automated performance tuning.
+- Browser data, cookies, passwords, sessions, tokens or user documents.
+- Persistent Windows service, privileged broker, driver or mandatory administrator mode.
+- Accounts, cloud sync, remote control, telemetry by default, advertising, payments or subscription enforcement.
+- SQLite until a concrete persistence requirement is approved.
+- Features that are only visual mockups or return hard-coded/fabricated system data.
+
+## Non-functional requirements
+
+- Windows 11 x64; WebView2 runtime availability must be verified in packaging tests.
+- UI remains responsive during system collection.
+- Native operations are read-only and use least privilege.
+- IPC commands are typed, narrow and validated.
+- Keyboard navigation, visible focus, readable contrast and Windows DPI scaling.
+- No network requirement for normal app use.
+- Errors are visible and actionable; partial failures are not reported as success.
+
+## Acceptance gates
+
+1. Frontend and Rust core build from a clean checkout using pinned dependencies.
+2. `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test`, frontend tests and E2E checks pass.
+3. Dashboard metrics are compared against Windows system tools on a Windows 11 x64 test machine; unsupported values are correctly represented.
+4. Startup inventory is read-only and verified not to mutate system state.
+5. UI review confirms visual hierarchy, loading/error/empty states, keyboard access and DPI behavior.
+6. NSIS installer passes clean-machine install, first launch, relaunch, upgrade and uninstall checks.
+7. Release artifact SHA-256, SBOM, dependency/license review and signing status are recorded.
+8. No Critical/High security or data-loss defects remain open.
 
 ## Cleaner future gate
 
-Возвращение Cleaner после 1.0.0 возможно только отдельным решением: обновлённый каталог категорий, утверждённые threat model и harness, реализованный изолированный тестовый стенд, доказательства на disposable Windows 11 x64 VM и отдельное разрешение на production implementation. Успешный CI документации не является таким разрешением.
-
-## Definition of Done
-
-- Нет открытых Critical/High дефектов безопасности или потери данных.
-- Все заявленные функции реализованы и покрыты релевантными unit/integration/UI тестами.
-- CI green на точном release commit.
-- Startup rollback доказан для каждого включённого изменяемого типа.
-- Windows 11 x64 clean-machine verification завершена.
-- Установка, первый запуск, обновление и удаление проверены.
-- Подпись и SHA-256 проверены для публичного production artifact.
-- Документация, changelog, known limitations и verification report синхронизированы.
-- Cleaner не входит в релиз и не заявляется как реализованная функция.
+Cleaner remains Deferred and is not part of 1.0.0. Returning to it requires a separate product decision, approved category catalog, threat model, isolated harness and explicit authorization for implementation. Existing Cleaner documentation is not implementation approval.

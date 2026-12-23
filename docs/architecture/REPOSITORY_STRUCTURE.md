@@ -1,44 +1,76 @@
 # Repository structure
 
-Initial solution skeleton added in PR: Windows WPF desktop executable, platform-neutral Domain/Application/Contracts, Windows and Persistence infrastructure adapters, and a baseline test project. Directories are created only when they contain real project or source files.
+This is the **target structure** for the approved Tauri 2 + Rust + TypeScript implementation. It is a plan, not a statement that these directories or application files have already been created.
 
 ```text
 Eclipse-SC/
-├── .github/workflows/ci.yml
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── apps/
+│   └── desktop/
+│       ├── src/
+│       │   ├── app/
+│       │   ├── components/
+│       │   ├── features/
+│       │   │   ├── dashboard/
+│       │   │   ├── system/
+│       │   │   ├── startup/
+│       │   │   └── settings/
+│       │   ├── hooks/
+│       │   ├── lib/
+│       │   └── styles/
+│       ├── src-tauri/
+│       │   ├── capabilities/
+│       │   ├── permissions/
+│       │   ├── src/
+│       │   │   ├── commands/
+│       │   │   ├── application/
+│       │   │   ├── domain/
+│       │   │   ├── infrastructure/
+│       │   │   │   └── windows/
+│       │   │   └── persistence/
+│       │   ├── Cargo.toml
+│       │   └── tauri.conf.json
+│       ├── package.json
+│       ├── tsconfig.json
+│       └── vite.config.ts
+├── assets/
+│   ├── branding/
+│   └── third-party/
 ├── docs/
-│   ├── product/
-│   ├── design/
 │   ├── architecture/ADR/
+│   ├── design/
 │   ├── development/
+│   ├── product/
 │   ├── quality/
 │   ├── research/
 │   ├── roadmap/
-│   └── releases/
-├── src/
-│   ├── EclipseSC.Desktop/
-│   ├── EclipseSC.Domain/
-│   ├── EclipseSC.Application/
-│   ├── EclipseSC.Infrastructure.Windows/
-│   ├── EclipseSC.Infrastructure.Persistence/
-│   └── EclipseSC.Contracts/
+│   └── security/
+├── scripts/
 ├── tests/
-│   └── EclipseSC.Baseline.Tests/
-├── Directory.Build.props
-├── Directory.Packages.props
-├── EclipseSC.sln
-├── global.json
+│   └── e2e/
+├── .editorconfig
+├── .gitignore
 ├── CHANGELOG.md
+├── package.json
 └── README.md
 ```
 
-## Dependency direction
+## Ownership and dependency direction
 
-- Domain has no project dependencies.
-- Application references Domain and Contracts.
-- Infrastructure.Windows references Application and Contracts.
-- Infrastructure.Persistence references Application and Domain.
-- Desktop is the composition root and references Application and the infrastructure adapters.
-- Tests reference only what their scenario requires.
-- PrivilegedBroker is deliberately not included yet: no approved 1.0.0 operation currently requires elevation.
+- React feature folders own page-level UI and view state.
+- Shared components contain reusable presentation only; no direct Windows access.
+- Tauri commands form the only frontend-to-native boundary and expose typed, explicitly registered operations.
+- Rust `application` orchestrates use cases; `domain` contains platform-independent rules.
+- Rust `infrastructure/windows` implements narrowly scoped Windows readers.
+- Rust `persistence` handles only approved local settings in 1.0.0.
+- E2E tests exercise the packaged UI flows; unit tests stay close to their owning Rust/frontend module.
 
-No feature implementation, database package, logging framework, DI container, installer, broker or cleaner logic is introduced by this skeleton. Add each only with an approved feature requirement and documented dependency decision.
+## Repository policy
+
+- Keep one desktop application; do not introduce microservices or a separate Windows service.
+- Do not create generic `common`, `utils` or abstraction layers without demonstrated reuse.
+- Pin package and crate versions; review maintenance, security and licenses before adding dependencies.
+- Generated build output, installers, local databases and secrets are not committed.
+- The former .NET/WPF skeleton is preserved in `archive/wpf-prototype/` for historical reference and is not an active project.

@@ -1,37 +1,56 @@
-# Eclipse SC — дизайн-система
+# Eclipse SC — design system
 
-## Цель
-Создать узнаваемый, спокойный и современный интерфейс системной утилиты: высокая читаемость, понятная иерархия, предсказуемые состояния и отсутствие визуального шума. Референсы — CCleaner, Advanced SystemCare и другие продукты категории; заимствуем общие UX-паттерны, но не копируем фирменный интерфейс, графику, тексты или композиции.
+## Goal
 
-## Принципы
-- Function first: данные о состоянии системы и доступные действия важнее декоративных элементов.
-- Clear status: Healthy, Attention, Critical, Scanning, Completed и Failed различаются не только цветом, но и текстом/иконографикой.
-- Safe actions: потенциально разрушительные действия визуально отделены от просмотра и анализа.
-- Consistency: единые spacing, typography, radius, elevation, icon sizes и control states.
-- Accessibility: контраст, масштабирование DPI, клавиатурная навигация, focus indicators, screen-reader labels и reduced motion.
-- Responsive desktop: корректное поведение при изменении размера окна и масштаба Windows.
+A polished, calm Windows desktop interface for system diagnostics. The UI should feel intentional and premium without visual noise: strong hierarchy, excellent readability, clear system status and predictable interactions.
 
-## Направление визуального языка
-Предварительное направление — тёмная графитовая основа с нейтральными поверхностями и сдержанным акцентным цветом Eclipse. Цвета и логотип не закреплять до отдельного UI concept review. Обязательно предусмотреть светлую тему, если она не усложняет доступность и поддержку.
+## Visual direction
 
-## Состав дизайн-системы
-- Design tokens: color, typography, spacing, sizing, radius, elevation, motion.
-- Shell: sidebar/navigation, title bar, page header, content region, status/footer.
-- Components: buttons, cards, status indicators, progress, charts, tables, dialogs, tooltips, empty/loading/error states.
-- 1.0.0 feature patterns: dashboard cards, system status, startup entry list, operation result, history and settings.
-- Cleaner scan progress, cleanup review list and destructive confirmation patterns are future-only; they must not be presented as implemented or included in 1.0.0.
-- Iconography: один согласованный набор; не смешивать случайные стили.
-- Assets: только зарегистрированные файлы с подтверждёнными правами использования.
+- Dark graphite / near-black foundation.
+- Restrained burgundy accent; use sparingly for identity and selected emphasis.
+- Neutral elevated surfaces with subtle borders and depth.
+- Elegant, highly legible typography; avoid overly decorative display fonts.
+- Consistent Lucide iconography.
+- Subtle transitions only; respect reduced-motion preferences.
 
-## Реализация
-Дизайн-токены хранятся централизованно в WPF ResourceDictionaries. Не дублировать значения цветов и отступов в отдельных View. Компоненты оформляются как переиспользуемые Styles/Templates/Controls там, где это оправдано. Не создавать собственную библиотеку контролов до появления повторяемой потребности.
+This is the approved direction, not a finished visual design or generated mockup. Final tokens and screen compositions are established during the visual prototype phase.
 
-## Процесс
-1. Составить moodboard и сравнить 2–3 визуальных направления.
-2. Выбрать лицензированные шрифты, иконки и иллюстрации.
-3. Подготовить ключевые экраны и состояния в дизайн-файле.
-4. Провести UX/accessibility review.
-5. Перенести утверждённые tokens/components в WPF.
-6. Сверить реализацию со спецификацией и обновить документацию.
+## UI technology
 
-Дизайн-файл не является источником истины для поведения продукта: требования и acceptance criteria остаются в docs/product и feature specs.
+- React + TypeScript.
+- CSS custom properties as the canonical design tokens.
+- Tailwind CSS for layout and utility styling.
+- shadcn/ui selectively, with components adapted to the Eclipse visual language.
+- Lucide icons.
+- Recharts only for meaningful telemetry charts.
+
+Do not mix multiple icon families or introduce a component library without license and dependency review.
+
+## Design tokens
+
+Centralize color, typography, spacing, radius, elevation, focus, motion and chart semantics. Status must never be conveyed by color alone: include text and/or iconography. Define accessible light/dark themes; dark is the initial visual direction.
+
+## Core shell and components
+
+- Sidebar/navigation, page header and responsive content area.
+- Metric cards, status badges, charts and data tables.
+- Buttons, toggles, dialogs, tooltips and settings controls.
+- Loading skeletons, empty states, unavailable states and recoverable errors.
+- Keyboard-visible focus, semantic labels and accessible names.
+
+## 1.0.0 screens
+
+Dashboard, System, Startup (read-only), Settings and About. Cleaner progress, deletion review and destructive confirmation screens are excluded.
+
+## Asset policy
+
+Use only assets with confirmed redistribution rights. A free download is not proof of a free license. Verify each font, icon, illustration and template individually; record source, author, version, license, URL, date, attribution, local path and modifications in [ASSET_REGISTER.md](ASSET_REGISTER.md). Existing policy: [ASSET_POLICY.md](ASSET_POLICY.md).
+
+## Process
+
+1. Create a moodboard and compare a small number of visual directions.
+2. Select licensed typography and icon assets.
+3. Design all five 1.0.0 screens and their loading/empty/error states.
+4. Review accessibility, DPI scaling and keyboard navigation.
+5. Implement reusable tokens/components in React.
+6. Compare implementation against approved screen designs and update documentation.

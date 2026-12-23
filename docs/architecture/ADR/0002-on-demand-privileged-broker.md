@@ -1,16 +1,19 @@
 # ADR-0002: On-demand privileged broker
 
-- Status: Accepted
-- Date: 2026-12-20
+- Status: Superseded for 1.0.0 by [ADR-0005](0005-tauri2-rust-typescript.md)
+- Originally accepted: 2026-12-20
+- Superseded: 2026-12-23
 
-## Context
-Some future system operations may require elevation. Running the whole UI elevated unnecessarily exposes every UI/parser path to admin privileges.
+## Historical context
 
-## Decision
-Desktop runs unelevated. For a specific operation requiring elevation, launch a minimal broker through UAC. Communicate over local named pipe with restrictive ACL and a versioned typed allowlist. Broker performs one bounded operation and exits. No permanent Windows service in 1.0.0.
+The earlier .NET design considered an on-demand privileged broker as a possible boundary for operations that might require elevation.
 
-## Alternatives
-Always-elevated UI rejected. Permanent service deferred. Arbitrary PowerShell/cmd invocation prohibited. If no v1 feature requires elevation, do not ship the broker executable yet.
+## Historical decision
 
-## Consequences
-Each privileged handler needs validation, authorization, negative tests and rollback evidence. IPC failures fail closed.
+A broker was not included in the initial skeleton. The earlier document described constraints that a future broker would have to satisfy if a separately approved operation required it.
+
+## Current decision
+
+The approved Eclipse SC 1.0.0 scope does not include operations requiring elevation. There is no privileged broker, Windows service, elevated helper, named-pipe protocol, or installer-wide administrator requirement in the active architecture.
+
+The desktop application runs with the current user's normal permissions. If a future feature genuinely requires elevation, it needs a separate product decision, threat model, ADR, and explicit user consent. Do not implement a broker pre-emptively.
