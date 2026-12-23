@@ -1,0 +1,16 @@
+{
+  "name": "eclipse-sc",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Eclipse System Care desktop application",
+  "workspaces": [
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @eclipse-sc/desktop",
+    "build": "npm run build --workspace @eclipse-sc/desktop",
+    "typecheck": "npm run typecheck --workspace @eclipse-sc/desktop",
+    "test": "npm run test --workspace @eclipse-sc/desktop",
+    "tauri": "npm run tauri --workspace @eclipse-sc/desktop"
+  }
+}
