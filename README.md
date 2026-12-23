@@ -6,8 +6,8 @@
 
 ## Технологический стек 1.0.0
 
-- Tauri 2 + Rust stable (Windows MSVC toolchain).
-- React + TypeScript + Vite.
+- Tauri 2.13.1 + Rust stable (MSRV 1.92, Windows MSVC toolchain).
+- React 19.3.1 + TypeScript 7.0.2 + Vite 8.4.5.
 - CSS variables + Tailwind CSS; shadcn/ui — выборочно.
 - Lucide icons; Recharts для графиков, если они нужны конкретному экрану.
 - JSON для небольших локальных настроек; SQLite не входит в 1.0.0.
@@ -44,7 +44,7 @@ Cleaner, удаление файлов, Registry cleaner, RAM optimizer, изм�
 
 ## Локальная разработка
 
-Требуются Node.js 22, Rust stable с MSVC toolchain и Windows 11 для запуска native-приложения. Для первичной установки зависимостей из корня репозитория:
+Требуются Node.js 24, Rust stable (MSRV 1.92) с MSVC toolchain и Windows 11 для запуска native-приложения. Для первичной установки зависимостей из корня репозитория:
 
 ```powershell
 npm install
