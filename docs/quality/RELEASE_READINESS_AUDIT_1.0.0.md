@@ -1,3 +1,5 @@
+> **Historical audit — superseded by the Tauri migration (2026-12-23).** This report records the .NET 10/WPF baseline as it existed on 2026-12-20. Its historical observations and CI evidence remain valid for that archived baseline only. It is not the current 1.0.0 architecture, release plan or readiness assessment. The active platform and scope are [ADR-0005](../architecture/ADR/0005-tauri2-rust-typescript.md), [Release Scope](../product/RELEASE_1.0.0_SCOPE.md) and [Roadmap](../roadmap/ROADMAP.md). Do not execute its .NET-specific implementation plan as current work.
+
 # 1.0.0 release-readiness audit
 
 > Audit date: 2026-12-20  
