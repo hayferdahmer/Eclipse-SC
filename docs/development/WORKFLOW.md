@@ -2,7 +2,7 @@
 
 ## Main branch
 
-`main` is the canonical source of truth. For the current architecture/documentation migration, the user explicitly requested direct commits to `main`; no migration branch or Draft PR is created. Do not force-push, rewrite history, or delete branches. For future work, use a short-lived branch and PR when the user requests review isolation; otherwise follow the user's explicit repository workflow instruction.
+`main` is the canonical source of truth. For the current architecture and scaffold work, the user explicitly requested direct commits to `main`; no migration branch or Draft PR is created. Do not force-push, rewrite history, or delete branches. For future work, use a short-lived branch and PR when the user requests review isolation; otherwise follow the user's explicit repository workflow instruction.
 
 ## Work sequence
 
@@ -18,13 +18,13 @@
 ## Current toolchain target
 
 - Rust stable with Windows MSVC target.
-- Node.js LTS compatible with the pinned frontend toolchain.
+- Node.js 22.
 - Tauri 2, React, TypeScript and Vite.
 - Rust: `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test`.
-- Frontend: pinned package manager lockfile, typecheck, lint, Vitest.
-- E2E: Playwright on Windows where desktop runtime integration is required.
+- Frontend: TypeScript typecheck, Vitest, Vite production build.
+- Desktop E2E: Playwright on Windows for packaged/runtime scenarios (planned, not yet configured).
 
-Exact versions must be pinned in repository files during scaffold implementation. Do not install dependencies or create lockfiles as part of a docs-only change.
+Exact direct frontend dependencies are pinned in `apps/desktop/package.json`. The first scaffold CI run temporarily generates npm and Cargo lockfiles to bootstrap dependency resolution; review and commit those generated lockfiles, then remove lockfile generation from CI and use committed lockfiles only. This bootstrap is a known temporary reproducibility gap.
 
 ## Security and dependency review
 

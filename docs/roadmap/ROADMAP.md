@@ -1,6 +1,6 @@
 # Eclipse SC roadmap
 
-> **Last updated:** 2026-12-23. The Tauri 2 + Rust + TypeScript architecture is approved and the documentation migration is being established in `main`. The new desktop application has not yet been implemented.
+> **Last updated:** 2026-12-24. Tauri 2 + Rust + React/TypeScript scaffold is present in `main`; automated verification is pending the first GitHub Actions run.
 
 ## Phase 0 — Product and architecture foundation
 
@@ -8,23 +8,25 @@
 - [x] Cleaner excluded from 1.0.0.
 - [x] Local-first privacy principles and asset licensing policy.
 - [x] ADR-0005: Tauri 2 + Rust + React/TypeScript accepted.
-- [ ] Complete documentation consistency pass and verify all internal links.
-- [ ] Pin and review initial Rust/npm dependencies before adding them.
+- [x] Documentation migration and repository structure alignment.
+- [x] Minimal Tauri/React/Rust application scaffold committed.
+- [ ] Verify first CI run and resolve actual build/test findings.
+- [ ] Commit generated npm and Cargo lockfiles after reviewing dependency resolution.
 - [ ] Define Windows 11 x64 development and clean-machine verification baseline.
 
 ## Phase 1 — Tauri application foundation
 
-- [ ] Create `apps/desktop` using Tauri 2, Rust stable/MSVC, React, TypeScript and Vite.
-- [ ] Establish strict TypeScript, ESLint/formatting and Rust quality gates.
-- [ ] Create minimal Tauri capabilities and explicit typed command registration.
-- [ ] Implement application shell and navigation with realistic loading/empty/error states.
-- [ ] Add Vitest + Testing Library and `cargo test` baseline.
-- [ ] Add Playwright smoke tests for desktop navigation.
+- [x] Create `apps/desktop` using Tauri 2, Rust stable/MSVC, React, TypeScript and Vite.
+- [x] Establish TypeScript check, Vitest, Rust fmt/clippy/test CI gates.
+- [x] Create minimal Tauri capabilities and explicit typed command registration.
+- [x] Create application shell and navigation with explicit not-yet-implemented states.
+- [ ] Add React component tests and Playwright desktop smoke tests.
+- [ ] Verify Windows native build and NSIS bundle in GitHub Actions.
 
 ## Phase 2 — Visual prototype
 
-- [ ] Implement graphite visual foundation, restrained burgundy accent, typography, spacing and component tokens.
-- [ ] Build Dashboard, System, Startup (read-only), Settings and About screens.
+- [x] Establish first graphite visual foundation and restrained burgundy accent.
+- [ ] Complete Dashboard, System, Startup (read-only), Settings and About screen designs.
 - [ ] Review the design at common Windows resolutions and DPI scales.
 - [ ] Verify keyboard navigation, focus states, contrast and reduced-motion behavior.
 - [ ] Register every third-party asset and font in `ASSET_REGISTER.md` after license verification.

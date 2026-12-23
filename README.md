@@ -2,7 +2,7 @@
 
 **Eclipse System Care** — настольное приложение для Windows 11 x64: понятная диагностика состояния компьютера и безопасные инструменты обслуживания без скрытых системных изменений.
 
-> **Текущее состояние:** документальная миграция на Tauri 2 + Rust + TypeScript утверждена и фиксируется в `main`. Новый runtime, UI и installer ещё не реализованы. Старый WPF/.NET skeleton сохранён в `archive/wpf-prototype/` как историческая база, а не как активная архитектура.
+> **Текущее состояние:** документальная миграция на Tauri 2 + Rust + TypeScript завершена; минимальный рабочий Tauri/React/Rust каркас создан в `main`. Полноценные системные провайдеры, основные экраны и проверка установщика на чистой Windows ещё впереди. Старый WPF/.NET skeleton сохранён в `archive/wpf-prototype/` как историческая база.
 
 ## Технологический стек 1.0.0
 
@@ -11,12 +11,19 @@
 - CSS variables + Tailwind CSS; shadcn/ui — выборочно.
 - Lucide icons; Recharts для графиков, если они нужны конкретному экрану.
 - JSON для небольших локальных настроек; SQLite не входит в 1.0.0.
-- Rust: `cargo fmt --check`, `cargo clippy`, `cargo test`.
-- Frontend: Vitest + Testing Library; E2E: Playwright.
+- Rust: `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test`.
+- Frontend: TypeScript, Vitest; E2E: Playwright на последующих этапах.
 - Windows installer: NSIS `.exe`, установка для текущего пользователя без обязательного UAC.
-- GitHub Actions.
+- GitHub Actions: frontend checks и Windows native/build pipeline.
 
-Подробности: [ADR-0005](docs/architecture/ADR/0005-tauri2-rust-typescript.md).
+## Что уже есть в каркасе
+
+- React shell с навигацией и базовой компоновкой.
+- Tauri 2 host и минимальная capability allowlist.
+- Типизированная команда `get_app_info` для проверки связи frontend ↔ Rust.
+- Явные состояния ожидания: CPU/RAM/Disk не подменяются демонстрационными значениями.
+- Базовый Rust unit test и frontend Vitest test.
+- CI для typecheck, frontend tests, Rust fmt/clippy/tests и NSIS build.
 
 ## Scope версии 1.0.0
 
@@ -33,7 +40,44 @@ Cleaner, удаление файлов, Registry cleaner, RAM optimizer, изм�
 
 См. [System Overview](docs/architecture/SYSTEM_OVERVIEW.md), [Repository Structure](docs/architecture/REPOSITORY_STRUCTURE.md), [Security Model](docs/architecture/SECURITY_MODEL.md) и [Roadmap](docs/roadmap/ROADMAP.md).
 
-Целевая структура приложения — `apps/desktop/` с React frontend и `src-tauri/` с Rust Core. Документы описывают целевое состояние; отсутствие файлов в дереве означает, что реализация ещё не создана.
+Активный desktop-код находится в `apps/desktop/`: React frontend и `src-tauri/` Rust Core. Старый WPF/.NET prototype изолирован в архиве и не участвует в активном build.
+
+## Локальная разработка
+
+Требуются Node.js 22, Rust stable с MSVC toolchain и Windows 11 для запуска native-приложения. Для первичной установки зависимостей из корня репозитория:
+
+```powershell
+npm install
+npm run dev
+```
+
+Frontend checks:
+
+```powershell
+npm run typecheck --workspace @eclipse-sc/desktop
+npm run test --workspace @eclipse-sc/desktop
+npm run build --workspace @eclipse-sc/desktop
+```
+
+Rust checks из `apps/desktop/src-tauri`:
+
+```powershell
+cargo fmt --all -- --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+Запуск desktop dev shell из `apps/desktop`:
+
+```powershell
+npm run tauri -- dev
+```
+
+Создание NSIS installer:
+
+```powershell
+npm run tauri -- build --bundles nsis
+```
 
 ## Документация
 
@@ -53,4 +97,4 @@ Cleaner, удаление файлов, Registry cleaner, RAM optimizer, изм�
 
 ## Development status
 
-Документация не является доказательством реализации. Функция считается готовой только после реализации, тестов, review и подтверждения на целевой Windows-системе. Не заявлять installer, метрики, UI или системные операции как работающие до соответствующей проверки.
+Каркас создан, но CI ещё должен подтвердить сборку. Системные метрики, Startup inventory, Settings persistence и production installer lifecycle пока не реализованы. Не заявлять их как работающие до соответствующей проверки.
